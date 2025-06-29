@@ -67,7 +67,7 @@ pre-commit install
 - Проверьте логи контейнера: `docker logs <имя_контейнера>`
 
 
-В проект добавлен пакет pip-audit для проверки зависимостей на известные уязвимости. Запустить проверку
+### Проверка уязвимостей
 
 ```bash
 pip-audit -r src/requirements.txt
@@ -80,3 +80,44 @@ No known vulnerabilities found
 ```
 
 Если есть уязвимости, инструмент предложит обновить версии пакетов.
+
+### Генерация компактного requirements.txt
+
+```
+pip-chill > src/requirements.txt
+```
+
+## Запуск приложений
+### FastAPI (веб-админка)
+
+```
+python -m uvicorn src.api.run_fastapi:app --reload
+```
+
+### Telegram бот
+```
+python -m src.bot.run_bot
+```
+
+### Запуск сразу двух приложений:
+
+```
+python -m src.main
+```
+
+## Миграции
+### Создание новой миграции
+
+```
+alembic revision --autogenerate -m "описание изменений"
+```
+### Применение миграций
+
+```
+alembic upgrade head
+```
+### Откат миграции
+
+```
+alembic downgrade -1
+```

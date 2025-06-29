@@ -26,7 +26,17 @@ class DatabaseSettings(BaseSettings):
         case_sensitive = False
 
 
+class Settings(BaseSettings):
+    """Настройки подключения к боту и апи."""
+
+    BOT_TOKEN: str
+    API_HOST: str = '0.0.0.0'
+    API_PORT: int = 8000
+
+
 db_settings = DatabaseSettings()
+settings = Settings()
+
 
 # Формирование URL с правильными именами полей
 SQLALCHEMY_DATABASE_URL = (
