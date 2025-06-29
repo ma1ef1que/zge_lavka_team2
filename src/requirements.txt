@@ -1,5 +1,6 @@
 aiogram==3.20.0.post0
 alembic==1.16.2
+asyncpg==0.30.0
 backports.tarfile==1.2.0
 boolean-py==5.0
 fastapi==0.115.14
