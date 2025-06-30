@@ -1,0 +1,46 @@
+from fastapi import APIRouter, Depends, Form, Request
+from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.templating import Jinja2Templates
+from passlib.hash import bcrypt
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.future import select
+from starlette.responses import Response
+from starlette.status import HTTP_303_SEE_OTHER
+
+from src.core.config import get_async_session
+from src.models.user import RoleType, User
+
+router = APIRouter()
+templates = Jinja2Templates(directory='src/web/templates')
+
+
+@router.get('/admin/login', response_class=HTMLResponse)
+async def login_get(request: Request) -> Response:
+    """Отображает страницу логина."""
+    return templates.TemplateResponse(
+        'login.html', {'request': request, 'error': None},
+    )
+
+
+@router.post('/admin/login', response_class=HTMLResponse)
+async def login_post(
+    request: Request,
+    username: str = Form(...),
+    password: str = Form(...),
+    session: AsyncSession = Depends(get_async_session),
+) -> Response:
+    """Обрабатывает форму логина."""
+    result = await session.execute(
+        select(User).where(User.username == username),
+    )
+    user = result.scalar_one_or_none()
+    if not user or not bcrypt.verify(password, user.password_hash):
+        error_message = 'Неверные имя пользователя или пароль'
+        return templates.TemplateResponse(
+            'login.html', {'request': request, 'error': error_message},
+        )
+    if user.role not in [RoleType.ADMIN, RoleType.MANAGER]:
+        return templates.TemplateResponse(
+            'login.html', {'request': request, 'error': 'Нет доступа'},
+        )
+    return RedirectResponse('/admin/', status_code=HTTP_303_SEE_OTHER)

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Статический контент{% endblock %}
+{% block content %}
+<h2>Статический контент</h2>
+<form method='post'>
+    <label>Заголовок: <input type='text' name='title' value='{{ content.title }}'></label><br>
+    <label>Текст:<br>
+        <textarea name='body' rows='10' cols='60'>{{ content.body }}</textarea>
+    </label><br>
+    <button type='submit'>Сохранить</button>
+</form>
+{% endblock %} 
