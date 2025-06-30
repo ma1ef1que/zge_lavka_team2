@@ -1,4 +1,5 @@
 from enum import Enum
+
 from sqlalchemy import Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -7,6 +8,7 @@ from src.core.base import AuditMixin, Base
 
 class UserRole(str, Enum):
     """Системные роли пользователей."""
+
     USER = 'user'
     MANAGER = 'manager'
     ADMIN = 'admin'
@@ -23,18 +25,18 @@ class User(Base, AuditMixin):
         unique=True,
         index=True,
         nullable=False,
-        comment='Уникальный идентификатор пользователя в Telegram'
+        comment='Уникальный идентификатор пользователя в Telegram',
     )
 
     username: Mapped[str] = mapped_column(
         String(100),
         nullable=False,
-        comment='Имя пользователя в Telegram'
+        comment='Имя пользователя в Telegram',
     )
 
     role: Mapped[str] = mapped_column(
         String(20),
         default=UserRole.USER.value,
         nullable=False,
-        comment='Системная роль пользователя'
+        comment='Системная роль пользователя',
     )

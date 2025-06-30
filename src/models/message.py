@@ -10,17 +10,17 @@ class Message(Base, AuditMixin):
     title: Mapped[str] = mapped_column(
         String(255),
         nullable=False,
-        comment='Заголовок сообщения'
+        comment='Заголовок сообщения',
     )
 
     topic: Mapped[str] = mapped_column(
         String(100),
         nullable=False,
-        comment='Тематическая категория сообщения'
+        comment='Тематическая категория сообщения',
     )
 
     text: Mapped[str] = mapped_column(
         Text,
         nullable=False,
-        comment='Содержимое сообщения'
+        comment='Содержимое сообщения',
     )

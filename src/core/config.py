@@ -21,6 +21,7 @@ class DatabaseSettings(BaseSettings):
 
     class Config:
         """Конфигурация Pydantic для обработки настроек."""
+
         env_file = '.env'
         extra = 'ignore'
         case_sensitive = False
