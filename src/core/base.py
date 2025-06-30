@@ -13,9 +13,9 @@ class Base(DeclarativeBase):
     """Базовый класс для всех моделей SQLAlchemy."""
 
     @declared_attr.directive
-    def __tablename__(cls) -> str:
+    def __tablename__(self) -> str:
         """Автоматическое определение имени таблицы из имени класса."""
-        return cls.__name__.lower().replace('model', '').replace('table', '')
+        return self.__name__.lower().replace('model', '').replace('table', '')
 
 
 class AuditMixin:
