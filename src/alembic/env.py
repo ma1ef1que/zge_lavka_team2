@@ -9,6 +9,7 @@ from alembic import context
 
 from src.core.base import Base
 from src.models.user import User  # Импорт модели User
+from src.models.message import Message
 from src.core.config import SQLALCHEMY_DATABASE_URL
 
 

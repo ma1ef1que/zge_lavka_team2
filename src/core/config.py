@@ -2,7 +2,7 @@ from pathlib import Path
 from typing import AsyncGenerator
 
 from dotenv import load_dotenv
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.orm import sessionmaker
 
@@ -22,6 +22,7 @@ class DatabaseSettings(BaseSettings):
     class Config:
         """Конфигурация Pydantic для обработки настроек."""
 
+        env_file = '.env'
         extra = 'ignore'
         case_sensitive = False
 
@@ -32,6 +33,8 @@ class Settings(BaseSettings):
     BOT_TOKEN: str
     API_HOST: str = '0.0.0.0'
     API_PORT: int = 8000
+
+    model_config = SettingsConfigDict(env_file='.env')
 
 
 db_settings = DatabaseSettings()

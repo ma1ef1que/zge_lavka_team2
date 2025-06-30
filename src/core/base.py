@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, func
+from sqlalchemy import Boolean, DateTime, func
 from sqlalchemy.orm import (
     DeclarativeBase,
     Mapped,
@@ -19,7 +19,7 @@ class Base(DeclarativeBase):
 
 
 class AuditMixin:
-    """Миксин для стандартных аудит-полей."""
+    """Миксин для стандартных полей аудита с общими настройками активности."""
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
@@ -27,7 +27,7 @@ class AuditMixin:
         DateTime(timezone=True),
         server_default=func.now(),
         nullable=False,
-        comment='Дата создания записи',
+        comment='Дата и время создания записи',
         index=True,
     )
 
@@ -36,12 +36,13 @@ class AuditMixin:
         server_default=func.now(),
         onupdate=func.now(),
         nullable=False,
-        comment='Дата последнего обновления',
+        comment='Дата и время последнего обновления записи',
     )
 
     is_active: Mapped[bool] = mapped_column(
+        Boolean,
         default=True,
         nullable=False,
-        comment='Флаг активности записи',
+        comment='Флаг, указывающий активна ли запись (true/false)',
         index=True,
     )

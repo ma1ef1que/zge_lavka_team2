@@ -1,13 +1,13 @@
 from enum import Enum
 
-from sqlalchemy import Enum as SQLEnum
+from sqlalchemy import Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from src.core.base import AuditMixin, Base
 
 
-class RoleType(str, Enum):
-    """Роли пользователей."""
+class UserRole(str, Enum):
+    """Системные роли пользователей."""
 
     USER = 'user'
     MANAGER = 'manager'
@@ -18,11 +18,25 @@ class RoleType(str, Enum):
 
 
 class User(Base, AuditMixin):
-    """Модель пользователя."""
+    """Модель пользователя системы."""
 
-    role: Mapped[RoleType] = mapped_column(
-        SQLEnum(RoleType),
-        default=RoleType.USER,
+    telegram_id: Mapped[int] = mapped_column(
+        Integer,
+        unique=True,
+        index=True,
         nullable=False,
-        comment='Роль пользователя в системе',
+        comment='Уникальный идентификатор пользователя в Telegram',
+    )
+
+    username: Mapped[str] = mapped_column(
+        String(100),
+        nullable=False,
+        comment='Имя пользователя в Telegram',
+    )
+
+    role: Mapped[str] = mapped_column(
+        String(20),
+        default=UserRole.USER.value,
+        nullable=False,
+        comment='Системная роль пользователя',
     )
