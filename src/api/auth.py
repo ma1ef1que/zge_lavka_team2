@@ -18,7 +18,8 @@ templates = Jinja2Templates(directory='src/web/templates')
 async def login_get(request: Request) -> Response:
     """Отображает страницу логина."""
     return templates.TemplateResponse(
-        'login.html', {'request': request, 'error': None},
+        'login.html',
+        {'request': request, 'error': None},
     )
 
 
@@ -37,10 +38,12 @@ async def login_post(
     if not user or not bcrypt.verify(password, user.password_hash):
         error_message = 'Неверные имя пользователя или пароль'
         return templates.TemplateResponse(
-            'login.html', {'request': request, 'error': error_message},
+            'login.html',
+            {'request': request, 'error': error_message},
         )
     if user.role not in [RoleType.ADMIN, RoleType.MANAGER]:
         return templates.TemplateResponse(
-            'login.html', {'request': request, 'error': 'Нет доступа'},
+            'login.html',
+            {'request': request, 'error': 'Нет доступа'},
         )
     return RedirectResponse('/admin/', status_code=HTTP_303_SEE_OTHER)

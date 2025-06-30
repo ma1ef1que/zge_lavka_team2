@@ -41,24 +41,21 @@ db_settings = DatabaseSettings()
 settings = Settings()
 
 
-# Формирование URL с правильными именами полей
 SQLALCHEMY_DATABASE_URL = (
     f'postgresql+asyncpg://{db_settings.POSTGRES_USER}:{db_settings.POSTGRES_PASSWORD}@'
     f'{db_settings.POSTGRES_SERVER}:{db_settings.POSTGRES_PORT}/{db_settings.POSTGRES_DB}'
 )
 
 
-# Создание асинхронного движка
 engine = create_async_engine(
     SQLALCHEMY_DATABASE_URL,
-    echo=True,  # Логирование SQL-запросов
+    echo=True,
     pool_size=10,
     max_overflow=20,
-    pool_pre_ping=True,  # Проверка соединения перед использованием
+    pool_pre_ping=True,
 )
 
 
-# Фабрика сессий
 AsyncSessionLocal = sessionmaker(
     bind=engine,
     class_=AsyncSession,

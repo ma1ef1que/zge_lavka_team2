@@ -19,7 +19,9 @@ app.mount('/static', StaticFiles(directory='src/web/static'), name='static')
 
 # SQLAdmin с авторизацией
 admin = Admin(
-    app, engine, authentication_backend=CustomAuth(secret_key='secret-key'),
+    app,
+    engine,
+    authentication_backend=CustomAuth(secret_key='secret-key'),
 )
 admin.add_view(UserAdmin)
 admin.add_view(MessageAdmin)
