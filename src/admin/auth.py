@@ -4,7 +4,7 @@ from sqladmin.authentication import AuthenticationBackend
 from sqlalchemy.future import select
 
 from src.core.config import get_async_session
-from src.models.user import RoleType, User
+from src.models.user import User, UserRole
 
 
 class CustomAuth(AuthenticationBackend):
@@ -23,7 +23,7 @@ class CustomAuth(AuthenticationBackend):
             if (
                 user
                 and bcrypt.verify(password, user.password_hash)
-                and user.role in [RoleType.ADMIN, RoleType.MANAGER]
+                and user.role in [UserRole.ADMIN, UserRole.MANAGER]
             ):
                 request.session.update({'token': str(user.id)})
                 return True

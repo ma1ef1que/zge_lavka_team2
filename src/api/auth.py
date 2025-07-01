@@ -8,7 +8,7 @@ from starlette.responses import Response
 from starlette.status import HTTP_303_SEE_OTHER
 
 from src.core.config import get_async_session
-from src.models.user import RoleType, User
+from src.models.user import User, UserRole
 
 router = APIRouter()
 templates = Jinja2Templates(directory='src/web/templates')
@@ -41,7 +41,7 @@ async def login_post(
             'login.html',
             {'request': request, 'error': error_message},
         )
-    if user.role not in [RoleType.ADMIN, RoleType.MANAGER]:
+    if user.role not in [UserRole.ADMIN, UserRole.MANAGER]:
         return templates.TemplateResponse(
             'login.html',
             {'request': request, 'error': 'Нет доступа'},

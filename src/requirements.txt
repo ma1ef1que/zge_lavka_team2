@@ -14,3 +14,6 @@ ruff==0.11.11
 sqlalchemy==2.0.41
 tomli==2.0.1
 uvicorn==0.35.0
+bcrypt==4.1.2
+passlib==1.7.4
+sqladmin==0.10.0
