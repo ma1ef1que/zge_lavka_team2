@@ -40,3 +40,9 @@ class User(Base, AuditMixin):
         nullable=False,
         comment='Системная роль пользователя',
     )
+
+    password: Mapped[str] = mapped_column(
+        String(255),
+        nullable=False,
+        comment='Пароль пользователя',
+    )
