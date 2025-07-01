@@ -10,11 +10,11 @@ from starlette.status import HTTP_303_SEE_OTHER
 from src.core.config import get_async_session
 from src.models.user import User, UserRole
 
-router = APIRouter()
+router = APIRouter(prefix="/admin/login", tags=["Пользователь"])
 templates = Jinja2Templates(directory='src/web/templates')
 
 
-@router.get('/admin/login', response_class=HTMLResponse)
+@router.get("", response_class=HTMLResponse)
 async def login_get(request: Request) -> Response:
     """Отображает страницу логина."""
     return templates.TemplateResponse(
@@ -23,7 +23,7 @@ async def login_get(request: Request) -> Response:
     )
 
 
-@router.post('/admin/login', response_class=HTMLResponse)
+@router.post("", response_class=HTMLResponse)
 async def login_post(
     request: Request,
     username: str = Form(...),

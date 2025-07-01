@@ -1,7 +1,7 @@
-from typing import Any
+from typing import Any, Sequence
 
 from pydantic import BaseModel
-from sqlalchemy import delete, insert, select, update
+from sqlalchemy import Row, RowMapping, delete, insert, select, update
 from sqlalchemy.exc import NoResultFound
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -17,6 +17,12 @@ class BaseCRUD:
     def __init__(self, session: AsyncSession) -> None:
         """__init___."""
         self.session = session
+
+    async def get_all(self) -> Sequence[Row | RowMapping | Any]:
+        """Получение одного объекта."""
+        query = select(self.model)
+        result =  await self.session.execute(query)
+        return result.scalars().all()
 
     async def get_one(self, **filter_by: Any) -> User:
         """Получение объекта."""
