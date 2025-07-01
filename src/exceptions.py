@@ -1,5 +1,4 @@
-class BookingsExceptions(Exception):
-<<<<<<< HEAD
+class BaseExceptions(Exception):
     """Базовый класс кастомных исключений."""
 
     detail = "Error"
@@ -9,17 +8,7 @@ class BookingsExceptions(Exception):
         super().__init__(self.detail)
 
 
-class ObjectNotFoundException(BookingsExceptions):
+class ObjectNotFoundException(BaseExceptions):
     """Ошибка отсутствия объекта в БД."""
 
     detail = "Объект не найден."
-=======
-    detail = "Error"
-
-    def __init__(self, **kwargs):
-        super().__init__(self.detail, **kwargs)
-
-
-class ObjectNotFoundException(BookingsExceptions):
-    detail = "Объект не найден"
->>>>>>> f9a5bab (Добавление CRUD операций, файл exceptions)
