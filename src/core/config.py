@@ -18,7 +18,8 @@ class DatabaseSettings(BaseSettings):
     POSTGRES_DB: str
     POSTGRES_SERVER: str = 'localhost'
     POSTGRES_PORT: str = '5432'
-
+    # model_config = SettingsConfigDict(env_file='.env', extra='ignore',
+    #  case_sensitive=False)
     class Config:
         """Конфигурация Pydantic для обработки настроек."""
 
@@ -65,27 +66,13 @@ AsyncSessionLocal = sessionmaker(
 
 
 async def get_async_session() -> AsyncGenerator[AsyncSession, None]:
-    """Генератор асинхронных сессий для зависимостей FastAPI.
-
-    Пример использования в FastAPI:
-
-    @app.get("/")
-
-    async def root(session: AsyncSession = Depends(get_async_session)):
-
-    ...
-
-    """
+    """Генератор асинхронных сессий для зависимостей FastAPI."""
     async with AsyncSessionLocal() as session:
         try:
             yield session
-
             await session.commit()
-
         except Exception:
             await session.rollback()
-
             raise
-
         finally:
             await session.close()

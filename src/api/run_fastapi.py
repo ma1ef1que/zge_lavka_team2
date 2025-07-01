@@ -7,11 +7,7 @@ from sqladmin import Admin
 from starlette.middleware.sessions import SessionMiddleware
 
 from src.admin.auth import CustomAuth
-
-# from src.admin.user_admin import (
-#     MessageAdmin,
-#     UserAdmin
-# )
+from src.admin.user_admin import MessageAdmin, UserAdmin
 from src.api.auth import router as auth_router
 from src.core.config import engine, settings
 
@@ -27,8 +23,8 @@ admin = Admin(
     engine,
     authentication_backend=CustomAuth(secret_key='secret-key'),
 )
-# admin.add_view(UserAdmin)
-# admin.add_view(MessageAdmin)
+admin.add_view(UserAdmin)
+admin.add_view(MessageAdmin)
 
 # Здесь регистрация роутеров API
 app.include_router(auth_router)
