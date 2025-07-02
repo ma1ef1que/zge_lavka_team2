@@ -2,15 +2,23 @@
 
 import asyncio
 import logging
+import os
+import sys
+
+sys.path.append(
+    os.path.abspath(
+        os.path.join(os.path.dirname(__file__), '../..'),
+    ),
+)
 
 from passlib.context import CryptContext
 from sqlalchemy import select
 
-from .data.messages_data import MESSAGES_DATA
-from .data.users_data import USERS_DATA
 from src.core.config import get_async_session
 from src.models.message import Message
 from src.models.user import User
+from src.scripts.data.messages_data import MESSAGES_DATA
+from src.scripts.data.users_data import USERS_DATA
 
 logging.basicConfig(
     level=logging.INFO,

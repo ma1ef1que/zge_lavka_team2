@@ -8,6 +8,7 @@ sys.path.append(
 )
 
 import asyncio
+import bcrypt
 
 from passlib.hash import bcrypt
 from sqlalchemy.future import select
@@ -26,9 +27,11 @@ async def create_admin() -> None:
         if exists:
             print('Admin user already exists.')
             return
+        password = "admin123".encode('utf-8')
+        hashed_password = bcrypt.hashpw(password, bcrypt.gensalt())
         admin = User(
             username='admin',
-            password=bcrypt.hash('admin123'),
+            password=hashed_password.decode('utf-8'),
             role=UserRole.ADMIN.value,
             telegram_id=1,
         )
