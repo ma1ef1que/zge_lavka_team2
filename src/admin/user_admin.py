@@ -1,5 +1,8 @@
+from fastapi import Request
+from passlib.hash import bcrypt
 from sqladmin import ModelView
 
+from src.admin.forms import MessageForm, UserForm
 from src.models.message import Message
 from src.models.user import User
 
@@ -7,29 +10,32 @@ from src.models.user import User
 class UserAdmin(ModelView, model=User):
     """Админ-класс для модели User."""
 
-    column_list = [User.id, User.username, User.role]
+    column_list = [User.id, User.username, User.role, User.telegram_id]
     form_columns = [
         User.username,
-        # User.password_hash,
+        User.password,
         User.role,
+        User.telegram_id,
         ]
-    column_sortable_list = [User.id, User.role]
+    column_sortable_list = [User.id, User.role, User.telegram_id]
+    form = UserForm
 
-    # async def on_model_change(
-    #     self,
-    #     data: dict,
-    #     model: User,
-    #     is_created: bool,
-    #     request: Request,
-    # ) -> None:
-    #     """Хеширует пароль при создании или изменении пользователя."""
-    #     if 'password_hash' in data and data['password_hash']:
-    #         data['password_hash'] = bcrypt.hash(data['password_hash'])
+    async def on_model_change(
+        self,
+        data: dict,
+        model: User,
+        is_created: bool,
+        request: Request,
+    ) -> None:
+        """Хеширует пароль при создании или изменении пользователя."""
+        if 'password' in data and data['password']:
+            data['password'] = bcrypt.hash(data['password'])
 
 
 class MessageAdmin(ModelView, model=Message):
     """Админ-класс для модели Message."""
 
-    column_list = [Message.id, Message.text]#, Message.user_id]
-    form_columns = [Message.text]#, Message.user_id]
-    column_sortable_list = [Message.id]#, Message.user_id]
+    column_list = [Message.id, Message.title, Message.topic, Message.text]
+    form_columns = [Message.title, Message.topic, Message.text]
+    column_sortable_list = [Message.id, Message.title, Message.topic]
+    form = MessageForm

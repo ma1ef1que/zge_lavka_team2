@@ -1,4 +1,6 @@
 from fastapi import Request
+from fastapi.responses import RedirectResponse
+from passlib.hash import bcrypt
 from sqladmin.authentication import AuthenticationBackend
 from sqlalchemy.future import select
 
@@ -13,7 +15,7 @@ class CustomAuth(AuthenticationBackend):
         """Проверяет логин и пароль, устанавливает сессию."""
         form = await request.form()
         username: str = form.get('username')
-        # password: str = form.get('password')
+        password: str = form.get('password')
         async for session in get_async_session():
             result = await session.execute(
                 select(User).where(User.username == username),
@@ -21,7 +23,7 @@ class CustomAuth(AuthenticationBackend):
             user = result.scalar_one_or_none()
             if (
                 user
-                # and bcrypt.verify(password, user.password_hash)
+                and bcrypt.verify(password, user.password)
                 and user.role in [UserRole.ADMIN, UserRole.MANAGER]
             ):
                 request.session.update({'token': str(user.id)})
@@ -31,7 +33,9 @@ class CustomAuth(AuthenticationBackend):
     async def logout(self, request: Request) -> bool:
         """Очищает сессию пользователя."""
         request.session.clear()
-        return True
+        response = RedirectResponse(url='/admin/login')
+        response.delete_cookie('session', path='/')
+        return response
 
     async def authenticate(self, request: Request) -> bool:
         """Проверяет, авторизован ли пользователь."""

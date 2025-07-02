@@ -1,8 +1,5 @@
-"""Основной файл для запуска FastAPI-приложения."""
-
 import uvicorn
 from fastapi import FastAPI
-from fastapi.staticfiles import StaticFiles
 from sqladmin import Admin
 from starlette.middleware.sessions import SessionMiddleware
 
@@ -13,10 +10,7 @@ from src.api.routes import main_router
 from src.core.config import engine, settings
 
 app = FastAPI()
-app.add_middleware(SessionMiddleware, secret_key='secret-key')
-
-# Подключаем статику
-app.mount('/static', StaticFiles(directory='src/web/static'), name='static')
+app.add_middleware(SessionMiddleware, secret_key='secret-key', path='/')
 
 # SQLAdmin с авторизацией
 admin = Admin(

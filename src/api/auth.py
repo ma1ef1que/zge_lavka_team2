@@ -10,7 +10,7 @@ from starlette.status import HTTP_303_SEE_OTHER
 from src.core.config import get_async_session
 from src.models.user import User, UserRole
 
-router = APIRouter(prefix="/admin/login", tags=["Пользователь"])
+router = APIRouter(prefix='/admin/login', tags=['Пользователь'])
 templates = Jinja2Templates(directory='src/web/templates')
 
 
@@ -35,7 +35,7 @@ async def login_post(
         select(User).where(User.username == username),
     )
     user = result.scalar_one_or_none()
-    if not user or not bcrypt.verify(password, user.password_hash):
+    if not user or not bcrypt.verify(password, user.password):
         error_message = 'Неверные имя пользователя или пароль'
         return templates.TemplateResponse(
             'login.html',
@@ -47,3 +47,12 @@ async def login_post(
             {'request': request, 'error': 'Нет доступа'},
         )
     return RedirectResponse('/admin/', status_code=HTTP_303_SEE_OTHER)
+
+
+@router.get('/admin/logout', include_in_schema=False)
+async def custom_logout(request: Request) -> Response:
+    """Очищает сессию пользователя и удаляет cookie при выходе из админки."""
+    request.session.clear()
+    response = RedirectResponse(url='/admin/login')
+    response.delete_cookie('session', path='/')
+    return response
