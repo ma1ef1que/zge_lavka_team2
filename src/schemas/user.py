@@ -1,3 +1,4 @@
+from datetime import datetime
 from enum import Enum
 from typing import Optional
 
@@ -39,3 +40,15 @@ class UserUpdate(BaseCreateUpdateSchema):
     role: Optional[UserRole] = Field(None, description='Роль пользователя')
     is_active: Optional[bool] = Field(
         None, description='Активен ли пользователь')
+
+
+class UserResponse(UserBase):
+    """Схема для ответа с данными пользователя."""
+
+    id: int
+    telegram_id: int
+    username: str
+    role: UserRole
+    is_active: bool
+    created_at: datetime
+    updated_at: datetime
