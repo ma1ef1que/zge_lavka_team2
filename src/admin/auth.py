@@ -30,7 +30,7 @@ class CustomAuth(AuthenticationBackend):
                 return True
         return False
 
-    async def logout(self, request: Request) -> bool:
+    async def logout(self, request: Request) -> RedirectResponse:
         """Очищает сессию пользователя."""
         request.session.clear()
         response = RedirectResponse(url='/admin/login')

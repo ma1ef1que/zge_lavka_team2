@@ -1,41 +1,47 @@
-from typing import Any, Sequence
+from typing import Any, TypeVar
 
 from pydantic import BaseModel
-from sqlalchemy import Row, RowMapping, delete, insert, select, update
+from sqlalchemy import delete, insert, select, update
 from sqlalchemy.exc import NoResultFound
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.exceptions import ObjectNotFoundException
-from src.models.user import User
+
+S = TypeVar("S", bound=BaseModel)
 
 
 class BaseCRUD:
     """Базовый класс CRUD операций."""
 
     model = None
+    schema = None
 
     def __init__(self, session: AsyncSession) -> None:
         """__init___."""
         self.session = session
 
-    async def get_all(self) -> Sequence[Row | RowMapping | Any]:
+    async def get_all(self) -> list | str:
         """Получение одного объекта."""
         query = select(self.model)
-        result =  await self.session.execute(query)
-        return result.scalars().all()
+        result = await self.session.execute(query)
+        data = result.scalars().all()
+        if data:
+            return [self.schema.model_validate(
+                model, from_attributes=True) for model in data]
+        return "There is no object in this models"
 
-    async def get_one(self, **filter_by: Any) -> User:
+    async def get_one(self, **filter_by: Any) -> S:
         """Получение объекта."""
         query = select(self.model).filter_by(**filter_by)
         result = await self.session.execute(query)
         try:
             model = result.scalar_one()
+            return self.schema.model_validate(model, from_attributes=True)
         except NoResultFound:
             raise ObjectNotFoundException
-        return model
 
-    async def create_user(self, data: BaseModel) -> User:
-        """Создание пользователя в БД, возвращает созданный объект."""
+    async def create(self, data: BaseModel) -> S:
+        """Создание объекта в БД, возвращает созданный объект."""
         stmt = insert(self.model).values(
             **data.model_dump()).returning(self.model)
         result = await self.session.execute(stmt)
