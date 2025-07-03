@@ -9,7 +9,6 @@ sys.path.append(
 import asyncio
 
 import bcrypt
-from passlib.hash import bcrypt
 from sqlalchemy.future import select
 
 from src.core.config import get_async_session

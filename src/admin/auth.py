@@ -1,5 +1,4 @@
 from fastapi import Request
-from fastapi.responses import RedirectResponse
 from passlib.hash import bcrypt
 from sqladmin.authentication import AuthenticationBackend
 from sqlalchemy.future import select
@@ -26,16 +25,18 @@ class CustomAuth(AuthenticationBackend):
                 and bcrypt.verify(password, user.password)
                 and user.role in [UserRole.ADMIN, UserRole.MANAGER]
             ):
-                request.session.update({'token': str(user.id)})
+                request.session.update(
+                    {
+                        'token': str(user.id), 'role': user.role,
+                        },
+                )
                 return True
         return False
 
-    async def logout(self, request: Request) -> RedirectResponse:
+    async def logout(self, request: Request) -> bool:
         """Очищает сессию пользователя."""
         request.session.clear()
-        response = RedirectResponse(url='/admin/login')
-        response.delete_cookie('session', path='/')
-        return response
+        return True
 
     async def authenticate(self, request: Request) -> bool:
         """Проверяет, авторизован ли пользователь."""
