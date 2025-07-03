@@ -6,10 +6,9 @@ sys.path.append(
         os.path.join(os.path.dirname(__file__), '../..'),
     ),
 )
-
 import asyncio
-import bcrypt
 
+import bcrypt
 from passlib.hash import bcrypt
 from sqlalchemy.future import select
 
