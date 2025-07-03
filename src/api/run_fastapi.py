@@ -7,6 +7,7 @@ from src.admin.auth import CustomAuth
 from src.admin.user_admin import MessageAdmin, UserAdmin
 from src.api.auth import router as auth_router
 from src.api.routes import main_router
+from src.api.telegram_webapp import router as telegram_webapp_router
 from src.core.config import engine, settings
 
 app = FastAPI()
@@ -22,6 +23,7 @@ admin.add_view(UserAdmin)
 admin.add_view(MessageAdmin)
 
 # Здесь регистрация роутеров API
+app.include_router(telegram_webapp_router)
 app.include_router(auth_router)
 app.include_router(main_router)
 

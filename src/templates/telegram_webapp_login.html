@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Вход через Telegram</title>
+</head>
+<body>
+    <h2>Вход через Telegram WebApp...</h2>
+    <script>
+    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) {
+        fetch('/tg-admin-auth', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({init_data: window.Telegram.WebApp.initData})
+        }).then(resp => {
+            if (resp.redirected) {
+                window.location.href = resp.url;
+            } else {
+                resp.json().then(data => alert(data.detail || 'Ошибка авторизации'));
+            }
+        });
+    } else {
+        alert('Открывайте эту страницу только из Telegram!');
+    }
+    </script>
+</body>
+</html> 
