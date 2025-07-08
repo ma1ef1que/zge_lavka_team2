@@ -29,7 +29,7 @@ pre-commit install
 ```
 
 
-## Инструкция по запуску PostgreSQL в Docker
+## Инструкция по запуску PostgreSQL и Redis в Docker
 
 1. **Настройка переменных окружения**
    - Перейдите в директорию `infra/`
