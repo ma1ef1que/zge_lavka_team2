@@ -1,4 +1,5 @@
 from fastapi import APIRouter
+
 from src.api.auth import router as auth_router
 from src.api.endpoints.message import router as router_message
 from src.api.telegram_webapp import router as telegram_webapp_router

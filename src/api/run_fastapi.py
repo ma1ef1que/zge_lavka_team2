@@ -6,7 +6,6 @@ from starlette.middleware.sessions import SessionMiddleware
 from src.admin.auth import CustomAuth
 from src.admin.user_admin import MessageAdmin, UserAdmin
 from src.api.routes import main_router
-
 from src.core.config import engine, settings
 
 app = FastAPI()
