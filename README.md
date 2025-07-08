@@ -96,7 +96,7 @@ python -m uvicorn src.api.run_fastapi:app --reload
 
 ### Telegram бот
 ```
-python -m src.bot.run_bot
+python -m src.bot.main
 ```
 
 ### Запуск сразу двух приложений:

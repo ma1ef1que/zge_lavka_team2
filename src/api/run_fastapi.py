@@ -1,3 +1,5 @@
+import asyncio
+
 import uvicorn
 from fastapi import FastAPI
 from sqladmin import Admin
@@ -38,5 +40,5 @@ def run_fastapi() -> None:
     )
 
 
-if __name__ == '__main__':
-    run_fastapi()
+if __name__ == "__main__":
+    asyncio.run_fastapi()
