@@ -28,5 +28,5 @@ class MessageForm(Form):
     """Форма для создания и редактирования сообщений."""
 
     title = StringField('Title')
-    topic = StringField('Topic')
+    parent = StringField('Parent')
     text = TextAreaField('Text')

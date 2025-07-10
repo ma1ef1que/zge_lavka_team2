@@ -11,6 +11,7 @@ from src.core.base import Base
 from src.core.config import SQLALCHEMY_DATABASE_URL
 from src.models.message import Message
 from src.models.user import User
+from src.models.image import Image
 
 
 

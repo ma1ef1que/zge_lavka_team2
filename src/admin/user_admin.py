@@ -62,7 +62,23 @@ class UserAdmin(ModelView, model=User):
 class MessageAdmin(ModelView, model=Message):
     """Админ-класс для модели Message."""
 
-    column_list = [Message.id, Message.title, Message.topic, Message.text]
-    form_columns = [Message.title, Message.topic, Message.text]
-    column_sortable_list = [Message.id, Message.title, Message.topic]
+    column_list = [
+        Message.id,
+        Message.title,
+        Message.parent,
+        Message.text,
+        Message.images,
+    ]
+    form_columns = [
+        Message.title,
+        Message.parent,
+        Message.text,
+        Message.images,
+    ]
+    column_sortable_list = [
+        Message.id,
+        Message.title,
+        Message.parent,
+        Message.images,
+    ]
     form = MessageForm

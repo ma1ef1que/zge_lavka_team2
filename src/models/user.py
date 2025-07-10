@@ -24,7 +24,7 @@ class User(Base, AuditMixin):
         Integer,
         unique=True,
         index=True,
-        nullable=False,
+        nullable=True,
         comment='Уникальный идентификатор пользователя в Telegram',
     )
 

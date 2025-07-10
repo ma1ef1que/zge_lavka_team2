@@ -12,6 +12,8 @@ from sqlalchemy.orm import (
 class Base(DeclarativeBase):
     """Базовый класс для всех моделей SQLAlchemy."""
 
+    id: Mapped[int] = mapped_column(primary_key=True)
+
     @declared_attr.directive
     def __tablename__(self) -> str:
         """Автоматическое определение имени таблицы из имени класса."""
@@ -20,8 +22,6 @@ class Base(DeclarativeBase):
 
 class AuditMixin:
     """Миксин для стандартных полей аудита с общими настройками активности."""
-
-    id: Mapped[int] = mapped_column(primary_key=True)
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
