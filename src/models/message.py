@@ -1,5 +1,6 @@
 from typing import TYPE_CHECKING, Optional
 
+from markupsafe import Markup
 from sqlalchemy import ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -32,5 +33,17 @@ class Message(Base, AuditMixin):
         cascade='all, delete-orphan',
     )
 
-    def __str__(self) -> str:
-        return self.title
+    @property
+    def images_preview(self) -> str:
+        """HTML-превью изображений для отображения в админке."""
+        if not self.images:
+            return ''
+        return Markup(
+            ' '.join(
+                f'<a href="/media/{img.filename}" target="_blank">'
+                f'<img src="/media/{img.filename}" '
+                f'style="max-height: 200px; margin: 5px;">'
+                f'</a>'
+                for img in self.images if getattr(img, 'filename', None)
+            ),
+        )

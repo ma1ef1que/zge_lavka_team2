@@ -1,6 +1,7 @@
 from wtforms import (
     Form,
     IntegerField,
+    MultipleFileField,
     PasswordField,
     SelectField,
     StringField,
@@ -28,5 +29,12 @@ class MessageForm(Form):
     """Форма для создания и редактирования сообщений."""
 
     title = StringField('Title')
-    parent = StringField('Parent')
     text = TextAreaField('Text')
+    images = MultipleFileField('Изображения (до 10 файлов)')
+    parent_id = SelectField(
+        'Родительское сообщение',
+        coerce=int,
+        choices=[],
+        default=0,
+        validate_choice=False,
+    )

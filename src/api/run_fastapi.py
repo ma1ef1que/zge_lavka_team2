@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from typing import AsyncIterator
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from sqladmin import Admin
 from starlette.middleware.sessions import SessionMiddleware
 
@@ -35,6 +36,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(lifespan=lifespan)
 app.add_middleware(SessionMiddleware, secret_key='secret-key', path='/')
+
+# Media для изображений
+app.mount('/media', StaticFiles(directory='src/uploads'), name='media')
+
+# SQLAdmin с авторизацией
 admin = Admin(
     app,
     engine,

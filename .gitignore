@@ -166,3 +166,5 @@ cython_debug/
 
 # PostgreSQL data directory
 infra/pgdata/
+
+src/uploads/

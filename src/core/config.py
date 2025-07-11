@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from typing import AsyncGenerator
 
@@ -26,10 +27,13 @@ class Settings(BaseSettings):
     BOT_TOKEN: str
     API_HOST: str = '127.0.0.1'
     API_PORT: int = 8000
+    UPLOADS: str = 'src/uploads/'  # путь к папке загрузок
 
 
 db_settings = DatabaseSettings()
 settings = Settings()
+
+os.makedirs(settings.UPLOADS, exist_ok=True)
 
 
 SQLALCHEMY_DATABASE_URL = (
