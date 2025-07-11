@@ -10,7 +10,7 @@ class MessageBase(BaseCreateUpdateSchema):
     """Базовая схема сообщения."""
 
     title: str = Field(..., max_length=255, description='Заголовок сообщения')
-    parent: int = Field(...)
+    topic: str = Field(..., max_length=100, description='Тема сообщения')
     text: str = Field(..., description='Текст сообщения')
 
 
@@ -24,7 +24,7 @@ class MessageUpdate(BaseCreateUpdateSchema):
     """Схема для обновления сообщения."""
 
     title: Optional[str] = None
-    parent:  Optional[int] = None
+    topic: Optional[str] = None
     text: Optional[str] = None
     is_active: Optional[bool] = True
 
@@ -34,7 +34,7 @@ class MessageResponse(BaseModel):
 
     id: int
     title: str
-    parent: Optional["MessageResponse"] = None
+    topic: str
     text: str
     is_active: bool
     created_at: datetime

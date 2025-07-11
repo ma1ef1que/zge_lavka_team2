@@ -99,12 +99,6 @@ python -m uvicorn src.api.run_fastapi:app --reload
 python -m src.bot.main
 ```
 
-### Запуск сразу двух приложений:
-
-```
-python -m src.main
-```
-
 ## Миграции
 ### Создание новой миграции
 

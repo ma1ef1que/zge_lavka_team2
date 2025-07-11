@@ -4,7 +4,7 @@ from fastapi import HTTPException
 class BaseExceptions(Exception):
     """Базовый класс кастомных исключений."""
 
-    detail = "Error"
+    detail = 'Error'
 
     def __init__(self) -> None:
         """__init__."""
@@ -14,7 +14,7 @@ class BaseExceptions(Exception):
 class ObjectNotFoundException(BaseExceptions):
     """Ошибка отсутствия объекта в БД."""
 
-    detail = "Объект не найден."
+    detail = 'Объект не найден.'
 
 
 class MessageHTTPExceptions(HTTPException):
@@ -29,14 +29,7 @@ class MessageHTTPExceptions(HTTPException):
 
 
 class MessageNotFoundHTTPException(MessageHTTPExceptions):
-    """Ошибка отсутствия объекта сообщения в БД."""
+    """Ошибка отсутствия объекта в БД."""
 
     status_code = 404
-    detail = "Сообщение не найдено"
-
-
-class UserNotFoundHTTPException(MessageHTTPExceptions):
-    """Ошибка отсутствия объекта пользователя в БД."""
-
-    status_code = 404
-    detail = "Пользователь не найден"
+    detail = 'Сообщение не найдено'

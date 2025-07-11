@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.exceptions import ObjectNotFoundException
 
-S = TypeVar("S", bound=BaseModel)
+S = TypeVar('S', bound=BaseModel)
 
 
 class BaseCRUD:
@@ -26,9 +26,11 @@ class BaseCRUD:
         result = await self.session.execute(query)
         data = result.scalars().all()
         if data:
-            return [self.schema.model_validate(
-                model, from_attributes=True) for model in data]
-        return "There is no object in this models"
+            return [
+                self.schema.model_validate(model, from_attributes=True)
+                for model in data
+            ]
+        return 'There is no object in this models'
 
     async def get_one(self, **filter_by: Any) -> S:
         """Получение объекта."""
@@ -42,8 +44,11 @@ class BaseCRUD:
 
     async def create(self, data: BaseModel) -> S:
         """Создание объекта в БД, возвращает созданный объект."""
-        stmt = insert(self.model).values(
-            **data.model_dump()).returning(self.model)
+        stmt = (
+            insert(self.model)
+            .values(**data.model_dump())
+            .returning(self.model)
+        )
         result = await self.session.execute(stmt)
         await self.session.commit()
         return result.scalars().one()
@@ -55,18 +60,19 @@ class BaseCRUD:
         await self.session.commit()
 
     async def edit(
-            self,
-            data: BaseModel,
-            exclude_unset: bool = False,
-            **filter_by: Any) -> S:
-        """Редактирование объекта и возвращение обновленного объекта."""
+        self, data: BaseModel, exclude_unset: bool = False, **filter_by: Any,
+    ) -> None:
+        """Редактирование объекта."""
         stmt = (
             update(self.model)
             .filter_by(**filter_by)
             .values(**data.model_dump(exclude_unset=exclude_unset))
         )
+
         await self.session.execute(stmt)
-        stmt_select = select(self.model).filter_by(**filter_by)
-        result = await self.session.execute(stmt_select)
-        updated_model = result.scalar_one()
-        return self.schema.model_validate(updated_model, from_attributes=True)
+
+
+# exclude_unset=True - те поля которые
+# не изменялись, не будут записываться
+# как null в таблицу, в ручке на PATCH запрос
+# нужно обязательно поставить exclude_unset=True

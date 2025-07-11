@@ -27,16 +27,16 @@ async def main() -> None:
     dp.include_router(object_handlers.router)
 
     try:
-        logger.info("Запуск Telegram-бота...")
+        logger.info('Запуск Telegram-бота...')
         await bot.delete_webhook(drop_pending_updates=True)
         await dp.start_polling(bot)
     except Exception as e:
-        logger.error(f"Ошибка при работе бота: {e}")
+        logger.error(f'Ошибка при работе бота: {e}')
     finally:
-        logger.info("Остановка Telegram-бота...")
+        logger.info('Остановка Telegram-бота...')
         await bot.session.close()
-        logger.info("Бот остановлен")
+        logger.info('Бот остановлен')
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     asyncio.run(main())

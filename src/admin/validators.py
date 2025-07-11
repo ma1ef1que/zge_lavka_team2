@@ -6,9 +6,7 @@ def validate_admin_change(request: Request) -> None:
     if request.session.get('role') != 'admin':
         raise HTTPException(
             status_code=403,
-            detail=(
-                'Только админ может изменять и добавлять пользователей'
-            ),
+            detail=('Только админ может изменять и добавлять пользователей'),
         )
 
 
@@ -17,7 +15,5 @@ def validate_admin_delete(request: Request) -> None:
     if request.session.get('role') != 'admin':
         raise HTTPException(
             status_code=403,
-            detail=(
-                'Только админ может удалять пользователей'
-            ),
+            detail=('Только админ может удалять пользователей'),
         )

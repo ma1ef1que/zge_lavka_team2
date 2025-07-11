@@ -17,7 +17,7 @@ class UserAdmin(ModelView, model=User):
         User.password,
         User.role,
         User.telegram_id,
-        ]
+    ]
     column_sortable_list = [User.id, User.role, User.telegram_id]
     form = UserForm
 
@@ -65,20 +65,20 @@ class MessageAdmin(ModelView, model=Message):
     column_list = [
         Message.id,
         Message.title,
-        Message.parent,
+        Message.parent_id,
         Message.text,
         Message.images,
     ]
     form_columns = [
         Message.title,
-        Message.parent,
+        Message.parent_id,
         Message.text,
         Message.images,
     ]
     column_sortable_list = [
         Message.id,
         Message.title,
-        Message.parent,
+        Message.parent_id,
         Message.images,
     ]
     form = MessageForm

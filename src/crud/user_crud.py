@@ -1,13 +1,11 @@
 from src.crud.base_crud import BaseCRUD
 from src.models.user import User
-from src.schemas.user import UserResponse
 
 
 class UserCRUD(BaseCRUD):
     """User CRUD операции."""
 
     model = User
-    schema = UserResponse
 
 
 """Пример эндпоинта

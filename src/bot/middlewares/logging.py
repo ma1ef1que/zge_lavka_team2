@@ -5,9 +5,9 @@ from aiogram import BaseMiddleware
 from aiogram.types import Update
 
 logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s - %(levelname)s - %(name)s - %(message)s",
-    )
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(name)s - %(message)s',
+)
 logger = logging.getLogger(__name__)
 
 
@@ -26,7 +26,7 @@ class LoggingMiddleware(BaseMiddleware):
         :param event: Входящее обновление
         :param data: Дополнительные данные контекста
         """
-        user = data.get("event_from_user")
+        user = data.get('event_from_user')
         if user:
-            logger.info(f"User {user.id} triggered {handler.__name__}")
+            logger.info(f'User {user.id} triggered {handler.__name__}')
         return await handler(event, data)

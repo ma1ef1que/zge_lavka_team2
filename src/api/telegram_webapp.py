@@ -30,6 +30,7 @@ templates = Jinja2Templates(directory=os.path.abspath('src/templates'))
 #         return data
 #     return None
 
+
 def check_telegram_auth(init_data: str, bot_token: str) -> dict | None:
     """Проверяет подпись данных Telegram WebApp."""
     return dict(parse_qsl(init_data, strict_parsing=True))
@@ -39,7 +40,8 @@ def check_telegram_auth(init_data: str, bot_token: str) -> dict | None:
 async def telegram_webapp_login(request: Request) -> Response:
     """Отдаёт страницу для входа через Telegram WebApp."""
     return templates.TemplateResponse(
-        'telegram_webapp_login.html', {'request': request},
+        'telegram_webapp_login.html',
+        {'request': request},
     )
 
 
@@ -55,7 +57,8 @@ async def telegram_login(
     tg_data = check_telegram_auth(init_data, bot_token)
     if not tg_data:
         raise HTTPException(
-            status_code=401, detail='Некорректные данные Telegram',
+            status_code=401,
+            detail='Некорректные данные Telegram',
         )
     telegram_id = int(tg_data['user.id'])
     result = await session.execute(
@@ -64,7 +67,8 @@ async def telegram_login(
     user = result.scalar_one_or_none()
     if not user or user.role != UserRole.ADMIN:
         raise HTTPException(
-            status_code=403, detail='Вы не являетесь администратором',
+            status_code=403,
+            detail='Вы не являетесь администратором',
         )
     request.session['token'] = str(user.id)
     request.session['role'] = user.role

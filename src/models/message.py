@@ -20,13 +20,7 @@ class Message(Base, AuditMixin):
     parent_id: Mapped[Optional[int]] = mapped_column(
         ForeignKey('message.id', name='fk_message_parent'),
         nullable=True,
-    )
-    parent: Mapped[Optional['Message']] = relationship(
-        remote_side='Message.id',
-        back_populates='replies',
-    )
-    replies: Mapped[list['Message']] = relationship(
-        back_populates='parent',
+        comment='ID родителя',
     )
     text: Mapped[str] = mapped_column(
         Text,

@@ -27,8 +27,9 @@ class CustomAuth(AuthenticationBackend):
             ):
                 request.session.update(
                     {
-                        'token': str(user.id), 'role': user.role,
-                        },
+                        'token': str(user.id),
+                        'role': user.role,
+                    },
                 )
                 return True
         return False

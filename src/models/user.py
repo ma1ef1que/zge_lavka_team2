@@ -34,7 +34,7 @@ class User(Base, AuditMixin):
         comment='Имя пользователя в Telegram',
     )
 
-    role: Mapped[str] = mapped_column(
+    role: Mapped[UserRole] = mapped_column(
         String(20),
         default=UserRole.USER.value,
         nullable=False,
