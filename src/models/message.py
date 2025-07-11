@@ -9,6 +9,12 @@ from src.core.base import AuditMixin, Base
 if TYPE_CHECKING:
     from .image import Image
 
+IMAGE_PREVIEW_TEMPLATE = (
+    '<a href="/uploads/{filename}" target="_blank">'
+    '<img src="/uploads/{filename}" style="max-height: 200px; margin: 5px;">'
+    '</a>'
+)
+
 
 class Message(Base, AuditMixin):
     """Модель системного сообщения."""
@@ -40,10 +46,7 @@ class Message(Base, AuditMixin):
             return ''
         return Markup(
             ' '.join(
-                f'<a href="/media/{img.filename}" target="_blank">'
-                f'<img src="/media/{img.filename}" '
-                f'style="max-height: 200px; margin: 5px;">'
-                f'</a>'
+                IMAGE_PREVIEW_TEMPLATE.format(filename=img.filename)
                 for img in self.images if getattr(img, 'filename', None)
             ),
         )

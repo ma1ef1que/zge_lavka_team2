@@ -10,7 +10,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from src.admin.auth import CustomAuth
 from src.admin.user_admin import MessageAdmin, UserAdmin
 from src.api.routes import main_router
-from src.core.config import engine, get_async_session
+from src.core.config import engine, get_async_session, settings
 from src.core.init_data import init_first_message, init_first_superuser
 
 logger = logging.getLogger('uvicorn')
@@ -38,7 +38,7 @@ app = FastAPI(lifespan=lifespan)
 app.add_middleware(SessionMiddleware, secret_key='secret-key', path='/')
 
 # Media для изображений
-app.mount('/media', StaticFiles(directory='src/uploads'), name='media')
+app.mount('/uploads', StaticFiles(directory=settings.UPLOADS), name='uploads')
 
 # SQLAdmin с авторизацией
 admin = Admin(

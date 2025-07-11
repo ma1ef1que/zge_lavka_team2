@@ -9,6 +9,7 @@ from sqladmin import ModelView
 
 from src.admin.forms import MessageForm, UserForm
 from src.admin.validators import validate_admin_change, validate_admin_delete
+from src.core.config import settings
 from src.models.image import Image
 from src.models.message import Message
 from src.models.user import User
@@ -121,15 +122,13 @@ class MessageAdmin(ModelView, model=Message):
         if files and len(files) > 10:
             raise ValueError('Можно загрузить не более 10 изображений.')
         images = []
-        media_dir = 'src/uploads'
+        media_dir = settings.UPLOADS
         for file in files:
             if hasattr(file, 'filename'):
-                orig_filename = file.filename
-                ext = os.path.splitext(orig_filename)[1]
+                ext = os.path.splitext(file.filename)[1]
                 unique_filename = f'{uuid.uuid4().hex}{ext}'
-                file_path = os.path.join(media_dir, unique_filename)
-                async with aiofiles.open(file_path, 'wb') as buffer:
+                file_dest = os.path.join(media_dir, unique_filename)
+                async with aiofiles.open(file_dest, 'wb') as buffer:
                     await buffer.write(await file.read())
-                image = Image(filename=unique_filename)
-                images.append(image)
+                images.append(Image(filename=unique_filename))
         model.images = images
