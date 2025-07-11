@@ -2,7 +2,7 @@ from datetime import datetime
 from enum import Enum
 from typing import Optional
 
-from pydantic import Field, SecretStr
+from pydantic import BaseModel, Field, SecretStr
 
 from .base import BaseCreateUpdateSchema
 
@@ -52,3 +52,9 @@ class UserResponse(UserBase):
     is_active: bool
     created_at: datetime
     updated_at: datetime
+
+
+class UserUpdateTelegramId(BaseModel):
+    """Схема для изменения/добваления Telegram ID."""
+
+    telegram_id: int

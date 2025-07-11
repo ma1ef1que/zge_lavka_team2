@@ -42,7 +42,7 @@ examples = {
 
 @router.get("", summary="Получение всех сообщений из БД")
 async def get_all_messages(
-        session: AsyncSession = Depends(get_async_session))\
+        session: AsyncSession = Depends(get_async_session)) \
         -> dict[str, str | list[MessageResponse]]:
     """Получение всех сообщений из БД."""
     messages = await MessageCRUD(session).get_all()
@@ -78,7 +78,7 @@ async def partial_change_message(
         data: MessageUpdate,
         session: AsyncSession = Depends(get_async_session),
         message_id: int = Path(description="Введите id сообщения"),
-) -> dict:
-    """Изменение объекта сообщения из БД."""
-    await MessageCRUD(session).edit(data, exclude_unset=True, id=message_id)
-    return {"status": "Ok"}
+) -> MessageResponse:
+    """Изменяет сообщение в базе данных и возвращает обновленное сообщение."""
+    return await MessageCRUD(session).edit(
+        data, exclude_unset=True, id=message_id)

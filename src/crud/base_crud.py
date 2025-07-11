@@ -54,19 +54,19 @@ class BaseCRUD:
         await self.session.execute(stmt)
         await self.session.commit()
 
-    async def edit(self, data: BaseModel,
-                   exclude_unset: bool = False,
-                   **filter_by: Any) -> None:
-        """Редактирование объекта."""
+    async def edit(
+            self,
+            data: BaseModel,
+            exclude_unset: bool = False,
+            **filter_by: Any) -> S:
+        """Редактирование объекта и возвращение обновленного объекта."""
         stmt = (
             update(self.model)
             .filter_by(**filter_by)
             .values(**data.model_dump(exclude_unset=exclude_unset))
         )
-
         await self.session.execute(stmt)
-
-# exclude_unset=True - те поля которые
-# не изменялись, не будут записываться
-# как null в таблицу, в ручке на PATCH запрос
-# нужно обязательно поставить exclude_unset=True
+        stmt_select = select(self.model).filter_by(**filter_by)
+        result = await self.session.execute(stmt_select)
+        updated_model = result.scalar_one()
+        return self.schema.model_validate(updated_model, from_attributes=True)
