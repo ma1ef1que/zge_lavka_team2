@@ -1,41 +1,32 @@
-from datetime import datetime
-from typing import Optional
+from typing import List
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
-from .base import BaseCreateUpdateSchema
+from src.schemas.image import ImageRead
 
 
-class MessageBase(BaseCreateUpdateSchema):
+class MessageBase(BaseModel):
     """Базовая схема сообщения."""
 
-    title: str = Field(..., max_length=255, description='Заголовок сообщения')
-    topic: str = Field(..., max_length=100, description='Тема сообщения')
-    text: str = Field(..., description='Текст сообщения')
+    id: int
+    title: str
+    text: str
+
+    class Config:
+        """Конфигурация Pydantic: включить ORM режим."""
+
+        orm_mode = True
 
 
-class MessageCreate(MessageBase):
-    """Схема для создания сообщения."""
+class MessageReadChildren(MessageBase):
+    """Схема дочернего сообщения."""
 
     pass
 
 
-class MessageUpdate(BaseCreateUpdateSchema):
-    """Схема для обновления сообщения."""
+class MessageRead(MessageBase):
+    """Схема сообщения с изображениями и дочерними сообщениями."""
 
-    title: Optional[str] = None
-    topic: Optional[str] = None
-    text: Optional[str] = None
-    is_active: Optional[bool] = True
-
-
-class MessageResponse(BaseModel):
-    """Схема для аннотации возврата сообщения из БД."""
-
-    id: int
-    title: str
-    topic: str
-    text: str
-    is_active: bool
-    created_at: datetime
-    updated_at: datetime
+    images: list[ImageRead] = []
+    parent_id: int | None = None
+    children: List[MessageReadChildren] = []

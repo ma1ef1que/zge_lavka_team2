@@ -47,6 +47,7 @@ class Message(Base, AuditMixin):
         return Markup(
             ' '.join(
                 IMAGE_PREVIEW_TEMPLATE.format(filename=img.filename)
-                for img in self.images if getattr(img, 'filename', None)
+                for img in self.images
+                if getattr(img, 'filename', None)
             ),
         )
