@@ -1,7 +1,7 @@
 import logging
 
 import bcrypt
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.models import Message, User, UserRole
@@ -21,6 +21,9 @@ async def init_first_message(session: AsyncSession) -> None:
             parent_id=None,
         )
         session.add(first_message)
+        await session.execute(
+            text('ALTER SEQUENCE message_id_seq RESTART WITH 20'),
+        )
         await session.commit()
         logger.info('Создано первое системное сообщение с id=1')
     else:

@@ -36,25 +36,20 @@ async def seed_database() -> None:
         try:
             msg = 'Начало заполнения базы: %s пользователей, %s сообщений'
             logger.info(msg, len(USERS_DATA), len(MESSAGES_DATA))
-
-            # Добавляем сообщения
             messages = []
             for message_data in MESSAGES_DATA:
                 messages.append(Message(**message_data))
-
             session.add_all(messages)
             logger.debug(
                 'Подготовлено %s сообщений для добавления',
                 len(messages),
             )
-
             added_users = 0
             for user_data in USERS_DATA:
                 stmt = select(User).where(
                     User.telegram_id == user_data['telegram_id'],
                 )
                 existing_user = await session.scalar(stmt)
-
                 if not existing_user:
                     user = User(
                         telegram_id=user_data['telegram_id'],
@@ -73,14 +68,12 @@ async def seed_database() -> None:
                         'Пользователь уже существует: %s',
                         user_data['username'],
                     )
-
             await session.commit()
             logger.info(
                 'Успешно добавлено: %s пользователей, %s сообщений',
                 added_users,
                 len(messages),
             )
-
         except Exception as e:
             await session.rollback()
             logger.error(
