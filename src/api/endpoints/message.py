@@ -26,6 +26,5 @@ async def read_message_by_id(
         message = await validate_message_exists(session, message_id)
     except ObjectNotFoundException:
         raise MessageNotFoundHTTPException
-    await get_message_children(session, message_id)
     message.children = await get_message_children(session, message_id)
     return message
