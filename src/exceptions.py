@@ -29,7 +29,14 @@ class MessageHTTPExceptions(HTTPException):
 
 
 class MessageNotFoundHTTPException(MessageHTTPExceptions):
-    """Ошибка отсутствия объекта в БД."""
+    """Ошибка отсутствия объекта сообщения в БД."""
 
     status_code = 404
     detail = 'Сообщение не найдено'
+
+
+class UserNotFoundHTTPException(MessageHTTPExceptions):
+    """Ошибка отсутствия объекта пользователя в БД."""
+
+    status_code = 404
+    detail = "Пользователь не найден"

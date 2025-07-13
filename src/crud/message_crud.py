@@ -1,15 +1,4 @@
-# from src.crud.base_crud import BaseCRUD
-# from src.models.message import Message
-# from src.schemas.message import MessageResponse
-
-
-# class MessageCRUD(BaseCRUD):
-#     """Message CRUD."""
-
-#     model = Message
-#     schema = MessageResponse
-
-from sqlalchemy import select
+from sqlalchemy import Sequence, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -30,7 +19,7 @@ async def get_message_by_id(
 
 async def get_message_children(
     db: AsyncSession, parent_id: int,
-) -> list[Message]:
+) -> Sequence[Message]:
     """Получить активные дочерние сообщения с изображениями."""
     result = await db.execute(
         select(Message)
