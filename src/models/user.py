@@ -1,6 +1,6 @@
 from enum import Enum
 
-from sqlalchemy import Integer, String
+from sqlalchemy import BigInteger, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from src.core.base import AuditMixin, Base
@@ -21,7 +21,7 @@ class User(Base, AuditMixin):
     """Модель пользователя системы."""
 
     telegram_id: Mapped[int] = mapped_column(
-        Integer,
+        BigInteger,
         unique=True,
         index=True,
         nullable=True,
