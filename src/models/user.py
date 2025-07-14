@@ -31,6 +31,7 @@ class User(Base, AuditMixin):
     username: Mapped[str] = mapped_column(
         String(100),
         nullable=False,
+        unique=True,
         comment='Имя пользователя в Telegram',
     )
 
