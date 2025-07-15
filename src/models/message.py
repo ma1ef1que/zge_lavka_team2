@@ -21,6 +21,7 @@ class Message(Base, AuditMixin):
 
     title: Mapped[str] = mapped_column(
         String(255),
+        unique=True,
         nullable=False,
         comment='Заголовок сообщения',
     )
