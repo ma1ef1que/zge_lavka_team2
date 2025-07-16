@@ -18,6 +18,8 @@ from src.models.user import User
 class UserAdmin(BaseAdminView, model=User):
     """Админ-класс для модели User."""
 
+    name = 'Пользователь'
+    name_plural = 'Пользователи'
     identity = 'user'
     can_create = True
     column_labels = {

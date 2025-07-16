@@ -12,7 +12,7 @@
     <div class="col-12 col-md-10 col-lg-8">
       <div class="card shadow-sm">
         <div class="card-header bg-primary text-white">
-          <h3 class="card-title mb-0">Создать{{ model_view.name }}</h3>
+          <h3 class="card-title mb-0">Создать {{ model_view.name }}</h3>
         </div>
         <div class="card-body border-bottom py-3">
           <form action="{% if model_view.identity == 'message' %}/admin/message/create{% else %}{{ url_for('admin:create', identity=model_view.identity) }}{% endif %}" method="POST" enctype="multipart/form-data">

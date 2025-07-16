@@ -10,6 +10,8 @@ from src.models.message import Message
 class MessageAdmin(BaseAdminView, model=Message):
     """Админ-класс для модели Message."""
 
+    name = 'Сообщение'
+    name_plural = 'Сообщения'
     identity = 'message'
     column_default_sort = [
         (Message.is_active, True),
@@ -32,7 +34,6 @@ class MessageAdmin(BaseAdminView, model=Message):
         Message.parent_id,
         Message.text,
         Message.images,
-        'images_preview',
         Message.is_active,
     ]
     form_columns = [

@@ -7,8 +7,8 @@ from src.models.image import Image
 class ImageAdmin(BaseAdminView, model=Image):
     """Админ-класс для модели Image."""
 
-    name = 'Image'
-    name_plural = 'Images'
+    name = 'Картинка'
+    name_plural = 'Картинки'
     column_list = [Image.id, Image.message_id, Image.filename]
 
     def is_visible(self, request: Request) -> bool:

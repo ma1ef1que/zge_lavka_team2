@@ -25,7 +25,17 @@
             <tr>
               <td>{{ label }}</td>
               {% set value, formatted_value = model_view.get_detail_value(model, name) %}
-              {% if name in model_view._relation_names %}
+              {% if name == 'images' and value %}
+              <td>
+                <div class="images_preview">
+                  {% for img in value %}
+                    <a href="/uploads/{{ img.filename }}" target="_blank">
+                      <img src="/uploads/{{ img.filename }}" alt="image" />
+                    </a>
+                  {% endfor %}
+                </div>
+              </td>
+              {% elif name in model_view._relation_names %}
               {% if is_list( value ) %}
               <td>
                 {% for elem, formatted_elem in zip(value, formatted_value) %}

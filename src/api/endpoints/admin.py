@@ -21,13 +21,13 @@ from sqlalchemy.orm import selectinload
 
 from src.admin.forms import MessageForm
 from src.admin.utils import render_admin_form
-from src.admin.validators import validate_unique_message_title
 from src.api.endpoints.constants import (
     ADMIN_MESSAGE_LIST_URL,
     MAX_IMAGES_EDIT_ERROR,
     MAX_IMAGES_ERROR,
     MAX_NUMBER,
 )
+from src.api.validators import validate_images, validate_unique_message_title
 from src.core.config import get_async_session
 from src.exceptions import MessageNotFoundHTTPException
 from src.models import Image, Message
@@ -90,6 +90,33 @@ async def message_new(
             parent_id=parent_id,
             images=images,
         )
+        return await admin.templates.TemplateResponse(
+            request,
+            'sqladmin/message_new.html',
+            {
+                'form': form,
+                'parent_messages': parent_messages,
+                'message': None,
+                'error': exc.detail,
+            },
+        )
+    try:
+        await validate_images(images)
+    except HTTPException as exc:
+        result = await session.execute(
+            select(Message).where(
+                Message.is_active.is_(True),
+            ),
+        )
+        parent_messages = result.scalars().all()
+        form = MessageForm(
+            title=title,
+            text=text,
+            parent_id=parent_id,
+            images=images,
+        )
+        form.images.errors = [exc.detail]
+        from src.api.run_fastapi import admin
         return await admin.templates.TemplateResponse(
             request,
             'sqladmin/message_new.html',
@@ -219,12 +246,69 @@ async def message_edit(
         )
         form.title.errors = [exc.detail]
         from src.api.run_fastapi import admin
+        stmt = (
+            select(Message)
+            .options(selectinload(Message.images))
+            .where(Message.id == message_id)
+        )
+        result_msg = await session.execute(stmt)
+        message = result_msg.scalars().first()
+        res = await session.execute(select(Message).where(
+            Message.is_active.is_(True),
+            ),
+        )
+        parent_messages = res.scalars().all()
         return render_admin_form(
             request,
             form,
             admin,
             'message',
             error=exc.detail,
+            template_name='sqladmin/message_edit.html',
+            extra_context={
+                'message': message,
+                'parent_messages': parent_messages,
+            },
+        )
+    try:
+        await validate_images(images)
+    except HTTPException as exc:
+        result = await session.execute(
+            select(Image).where(Image.message_id == message_id),
+        )
+        current_images = result.scalars().all()
+        current_images_count = len(current_images)
+        form = MessageForm(
+            title=title,
+            text=text,
+            parent_id=parent_id,
+            images=images,
+        )
+        form.images.errors = [exc.detail]
+        from src.api.run_fastapi import admin
+        stmt = (
+            select(Message)
+            .options(selectinload(Message.images))
+            .where(Message.id == message_id)
+        )
+        result_msg = await session.execute(stmt)
+        message = result_msg.scalars().first()
+        res = await session.execute(select(Message).where(
+            Message.is_active.is_(True),
+            ),
+        )
+        parent_messages = res.scalars().all()
+        return render_admin_form(
+            request,
+            form,
+            admin,
+            'message',
+            error=exc.detail,
+            template_name='sqladmin/message_edit.html',
+            extra_context={
+                'message': message,
+                'parent_messages': parent_messages,
+            },
         )
     result = await session.execute(
         select(Image).where(Image.message_id == message_id),
@@ -246,6 +330,18 @@ async def message_edit(
             ),
         ]
         from src.api.run_fastapi import admin
+        stmt = (
+            select(Message)
+            .options(selectinload(Message.images))
+            .where(Message.id == message_id)
+        )
+        result_msg = await session.execute(stmt)
+        message = result_msg.scalars().first()
+        res = await session.execute(select(Message).where(
+            Message.is_active.is_(True),
+            ),
+        )
+        parent_messages = res.scalars().all()
         return render_admin_form(
             request,
             form,
@@ -254,6 +350,11 @@ async def message_edit(
             error=MAX_IMAGES_EDIT_ERROR.format(
                 current_images_count=current_images_count,
             ),
+            template_name='sqladmin/message_edit.html',
+            extra_context={
+                'message': message,
+                'parent_messages': parent_messages,
+            },
         )
     message.title = title
     message.text = text

@@ -13,6 +13,7 @@ def render_admin_form(
     error: Any = None,
     template_name: str = 'sqladmin/create.html',
     status_code: int = 400,
+    extra_context: dict = None,
 ) -> Any:
     """Рендерит форму для админки с заданными параметрами.
 
@@ -24,6 +25,7 @@ def render_admin_form(
         error: Ошибка (если есть).
         template_name: Имя шаблона.
         status_code: HTTP-статус.
+        extra_context: Дополнительные переменные для передачи в шаблон.
 
     Returns:
         Ответ с отрендеренной формой.
@@ -44,6 +46,8 @@ def render_admin_form(
     }
     if error:
         context['error'] = error
+    if extra_context:
+        context.update(extra_context)
     return templates.TemplateResponse(
         template_name,
         context,
