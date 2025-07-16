@@ -1,0 +1,42 @@
+<div class="mb-3">
+  <label class="form-label" for="title">Заголовок</label>
+  <input id="title" name="title" class="form-control" required
+         value="{{ (form.title.data if form and form.title.data is not none else message.title if message and message.title is not none else '') }}"
+         placeholder="Заголовок">
+</div>
+
+<div class="mb-3">
+  <label class="form-label" for="text">Текст</label>
+  <textarea id="text" name="text" rows="3" class="form-control" placeholder="Текст">{{ (form.text.data if form and form.text.data is not none else message.text if message and message.text is not none else '') }}</textarea>
+</div>
+
+<div class="mb-3">
+  <label class="form-label" for="parent_id">Родительское сообщение</label>
+  <select id="parent_id" name="parent_id" class="form-control">
+    <option value="0">Нет</option>
+    {% for msg in parent_messages %}
+      <option value="{{ msg.id }}"
+        {% if (form and form.parent_id.data == msg.id) or
+              (not form and message and message.parent_id == msg.id) %}
+          selected
+        {% endif %}>
+        {{ msg.title }}
+      </option>
+    {% endfor %}
+  </select>
+</div>
+
+<div class="mb-3">
+  <label class="form-label" for="images">Изображения (максимум 10)</label>
+  <input id="images" name="images" type="file" class="form-control" multiple>
+
+  {% if message and message.images %}
+    <div class="mt-2">
+      {% for img in message.images %}
+        <a href="/uploads/{{ img.filename }}" target="_blank">
+          <img src="/uploads/{{ img.filename }}" style="max-height:80px">
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>

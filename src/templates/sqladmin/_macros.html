@@ -1,0 +1,92 @@
+{# Одиночный пункт меню #}
+{% macro menu_item(menu, request) %}
+{% if menu.is_visible(request) and menu.is_accessible(request) %}
+<li class="nav-item">
+  <a class="nav-link d-flex align-items-center {% if menu.is_active(request) %}active bg-primary text-white{% else %}text-white{% endif %}" href="{{ menu.url(request) }}">
+    {% if menu.icon %}<i class="{{ menu.icon }} me-2"></i>{% endif %}
+    <span>{{ menu.display_name }}</span>
+  </a>
+</li>
+{% endif %}
+{% endmacro %}
+
+{# Категория меню с вложенными пунктами (accordion/collapse) #}
+{% macro menu_category(menu, request, idx=0) %}
+{% set collapse_id = "menu-collapse-" ~ idx %}
+<li class="nav-item">
+  <a class="nav-link d-flex align-items-center text-white" data-bs-toggle="collapse" href="#{{ collapse_id }}" role="button" aria-expanded="{{ 'true' if menu.is_active(request) else 'false' }}" aria-controls="{{ collapse_id }}">
+    {% if menu.icon %}<i class="{{ menu.icon }} me-2"></i>{% endif %}
+    <span>{{ menu.display_name }}</span>
+    <i class="ms-auto ti ti-chevron-down"></i>
+  </a>
+  <div class="collapse {% if menu.is_active(request) %}show{% endif %}" id="{{ collapse_id }}">
+    <ul class="nav flex-column ms-3">
+      {% for sub_menu in menu.children %}
+        {% if sub_menu.is_visible(request) and sub_menu.is_accessible(request) %}
+          {% if sub_menu.type_ == "View" %}
+            {{ menu_item(sub_menu, request) }}
+          {% elif sub_menu.type_ == "Category" %}
+            {{ menu_category(sub_menu, request, idx+1) }}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+</li>
+{% endmacro %}
+
+{# Главное меню (sidebar) #}
+{% macro display_menu(menu, request) %}
+<ul class="nav flex-column">
+  {% for item in menu.items %}
+    {% if item.type_ == "View" %}
+      {{ menu_item(item, request) }}
+    {% elif item.type_ == "Category" %}
+      {{ menu_category(item, request, loop.index) }}
+    {% endif %}
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{# Рендер поля формы #}
+{% macro render_field(field, kwargs={}) %}
+<div class="mb-3 form-group row">
+  {{ field.label(class_="form-label col-sm-2 col-form-label") }}
+  <div class="col-sm-10">
+    {% if field.errors %}
+      {% if field.widget.input_type == 'file' %}
+        {{ field() }}
+      {% else %}
+        {{ field(class_="form-control is-invalid") }}
+      {% endif %}
+    {% else %}
+      {% if field.widget.input_type == 'file' %}
+        {{ field() }}
+      {% else %}
+        {{ field(class_="form-control") }}
+      {% endif %}
+    {% endif %}
+    {% for error in field.errors %}
+    <div class="invalid-feedback">{{ error }}</div>
+    {% endfor %}
+    {% if field.description %}
+    <small class="text-muted">{{ field.description }}</small>
+    {% endif %}
+  </div>
+</div>
+{% endmacro %}
+
+{# Рендер всех полей формы #}
+{% macro render_form_fields(form, form_opts=None) %}
+{% if form.hidden_tag is defined %}
+{{ form.hidden_tag() }}
+{% else %}
+{% for f in form if f.widget.input_type == 'hidden' %}
+{{ f }}
+{% endfor %}
+{% endif %}
+
+{% for f in form if f.widget.input_type != 'hidden' %}
+{{ render_field(f, kwargs) }}
+{% endfor %}
+{% endmacro %}

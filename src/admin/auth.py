@@ -1,10 +1,30 @@
+from typing import Any
+
 from fastapi import Request
 from passlib.hash import bcrypt
+from sqladmin import Admin
 from sqladmin.authentication import AuthenticationBackend
 from sqlalchemy.future import select
 
 from src.core.config import get_async_session
 from src.models.user import User, UserRole
+
+
+class CustomAdmin(Admin):
+    """Кастомный админ для редиректов."""
+
+    def get_save_redirect_url(
+        self,
+        request: Request,
+        obj: Any = None,
+        form: Any = None,
+        **kwargs: Any,
+    ) -> str:
+        """Возвращает URL для редиректа после сохранения объекта."""
+        identity = getattr(self, 'identity', None) or kwargs.get('identity')
+        if not identity:
+            identity = 'user'
+        return request.url_for('admin:list', identity=identity)
 
 
 class CustomAuth(AuthenticationBackend):

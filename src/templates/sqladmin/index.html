@@ -1,0 +1,30 @@
+{% extends "sqladmin/base.html" %}
+
+{% block main %}
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <h1>Добро пожаловать в админку!</h1>
+    <p class="lead">Здесь вы можете управлять пользователями и сообщениями.</p>
+  </div>
+  <div class="row g-4 justify-content-center">
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <h5 class="card-title">Пользователи</h5>
+          <p class="card-text">Управление пользователями системы.</p>
+          <a href="/admin/user/list" class="btn btn-primary">Перейти</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <h5 class="card-title">Сообщения</h5>
+          <p class="card-text">Просмотр и редактирование сообщений.</p>
+          <a href="/admin/message/list" class="btn btn-primary">Перейти</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

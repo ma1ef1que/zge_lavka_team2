@@ -1,19 +1,15 @@
-import os
 from urllib.parse import parse_qsl
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import RedirectResponse
-from fastapi.templating import Jinja2Templates
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from starlette.responses import Response
 
-from src.core.config import get_async_session, settings
+from src.core.config import get_async_session, settings, templates
 from src.models.user import User, UserRole
 
 router = APIRouter()
-templates = Jinja2Templates(directory=os.path.abspath('src/templates'))
-
 
 # def check_telegram_auth(init_data: str, bot_token: str) -> dict | None:
 #     """Проверяет подпись данных Telegram WebApp."""

@@ -1,0 +1,43 @@
+{% extends 'sqladmin/layout.html' %}
+{% from 'sqladmin/_macros.html' import render_form_fields %}
+
+{% block head %}
+  {{ super() }}
+  {% include "sqladmin/message_select2_head.html" %}
+{% endblock %}
+
+{% block main %}
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h3 class="card-title mb-0">Редактировать сообщение #{{ message.id }}</h3>
+        </div>
+        <div class="card-body border-bottom py-3">
+          <form action="/admin/message/edit/{{ message.id }}" method="POST" enctype="multipart/form-data">
+            <div class="row mb-3">
+              {% if error %}
+                <div class="alert alert-danger w-100" role="alert">{{ error }}</div>
+              {% endif %}
+            </div>
+            <fieldset class="form-fieldset mb-4">
+              {% include "sqladmin/message_form_body.html" %}
+            </fieldset>
+            <div class="row align-items-center">
+              <div class="col-12 col-md-4 mb-2 mb-md-0">
+                <a href="{{ request.url_for('admin:list', identity='message') }}" class="btn btn-outline-secondary w-100">
+                  Отмена
+                </a>
+              </div>
+              <div class="col-12 col-md-8">
+                <button type="submit" class="btn btn-primary w-100">Сохранить</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

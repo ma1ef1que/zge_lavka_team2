@@ -1,0 +1,59 @@
+{% extends "sqladmin/base.html" %}
+{% from 'sqladmin/_macros.html' import display_menu %}
+{% block body %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{{ url_for('admin:index') }}">
+      {% if admin.logo_url %}
+        <img src="{{ admin.logo_url }}" width="40" height="40" alt="Admin" class="navbar-brand-image" />
+      {% else %}
+        {{ admin.title or "Админка" }}
+      {% endif %}
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Меню</h5>
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Закрыть"></button>
+      </div>
+      <div class="offcanvas-body">
+        {% if menu is defined %}
+          {% from "sqladmin/_macros.html" import display_menu %}
+          {{ display_menu(menu, request) }}
+        {% endif %}
+      </div>
+    </div>
+    <div class="navbar-nav ms-auto">
+      {% if admin.authentication_backend %}
+      <div class="nav-item text-nowrap">
+        <a class="nav-link px-3" href="{{ request.url_for('admin:logout') }}">
+          <i class="fa fa-sign-out"></i> 
+        </a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid py-4">
+  <div class="page-header d-print-none mb-4">
+    {% block content_header %}
+    <div class="row align-items-center">
+      <div class="col">
+        <h2 class="page-title">{{ title }}</h2>
+        <div class="page-pretitle">{{ subtitle }}</div>
+      </div>
+    </div>
+    {% endblock %}
+  </div>
+  <div class="page-body flex-grow-1">
+    <div class="container-fluid">
+      <div class="row row-deck row-cards">
+        {% block content %}{% endblock %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

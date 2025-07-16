@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Tabler/SQLAdmin стили -->
+  <link rel="stylesheet" href="{{ url_for('admin:statics', path='css/tabler.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('admin:statics', path='css/tabler-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('admin:statics', path='css/fontawesome.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('admin:statics', path='css/select2.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('admin:statics', path='css/flatpickr.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('admin:statics', path='css/main.css') }}">
+  {% if admin.favicon_url %}
+  <link rel="icon" href="{{ admin.favicon_url }}">
+  {% endif %}
+  {% block head %}{% endblock %}
+  <title>{{ admin.title or "Админка" }}</title>
+  <style>
+  @media (max-width: 575.98px) {
+
+    /* Карточки Messages */
+    table.messages-table          { table-layout: fixed; width: 100%; }
+    table.messages-table thead    { display: none; }
+    table.messages-table tbody,
+    table.messages-table tr,
+    table.messages-table td       { display: block; width: 100%; }
+  
+    /* Сама «карточка‑ряд» */
+    table.messages-table tr {
+      margin-bottom: .75rem;
+      border: 1px solid #dee2e6;
+      border-radius: .35rem;
+      background: #fff;
+      padding: .6rem .75rem .55rem;
+    }
+  
+    /* Чекбокс — показываем первым «элементом» карты */
+    table.messages-table td.select-col {
+      display: block;
+      width: auto;
+      padding: 0;
+      margin-bottom: .35rem;
+    }
+    table.messages-table td.select-col input[type="checkbox"] {
+      transform: scale(1.25);
+      margin: 0;
+    }
+  
+    /* Остальные поля */
+    table.messages-table td {
+      border: 0;
+      padding: .15rem 0;
+      font-size: .875rem;
+      overflow: hidden;
+      word-break: break-word;
+      white-space: normal;
+    }
+  
+    /* Подпись «field:» ставим впереди значения */
+    table.messages-table td::before {
+      content: attr(data-label) ": ";
+      font-weight: 600;
+      color: #6c757d;
+    }
+    table.users-table          { table-layout: fixed; width: 100%; }
+    table.users-table thead    { display: none; }
+    table.users-table tbody,
+    table.users-table tr,
+    table.users-table td       { display: block; width: 100%; }
+    table.users-table tr {
+      margin-bottom: .75rem;
+      border: 1px solid #dee2e6;
+      border-radius: .35rem;
+      background: #fff;
+      padding: .6rem .75rem .55rem;
+    }
+    table.users-table td {
+      border: 0;
+      padding: .15rem 0;
+      font-size: .875rem;
+      overflow: hidden;
+      word-break: break-word;
+      white-space: normal;
+    }
+    table.users-table td::before {
+      content: attr(data-label) ': ';
+      font-weight: 600;
+      color: #6c757d;
+    }
+  }
+  /* Кнопки «Экспорт / + Новый */
+  @media (max-width: 575.98px) {
+    .top-actions .btn { width: 100%; margin-bottom: .5rem; }
+  }
+  @media (max-width: 600px) {
+    .card {
+      margin: 0 !important;
+      border-radius: 0 !important;
+    }
+    .form-control, .btn, .input-group {
+      width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box;
+    }
+    .btn-group, .d-flex {
+      flex-direction: column !important;
+      gap: 8px !important;
+    }
+    .card-footer {
+      flex-direction: column !important;
+      gap: 8px !important;
+    }
+    .card-header, .card-body, .card-footer {
+      padding-left: 8px !important;
+      padding-right: 8px !important;
+    }
+  }
+  /* Автоматизированный отступ под фиксированный футер */
+  body {
+    padding-bottom: env(safe-area-inset-bottom, 120px) !important;
+  }
+  .pb-footer {
+    padding-bottom: env(safe-area-inset-bottom, 120px) !important;
+  }
+  @media (max-width: 575.98px) {
+    .card-footer.fixed-bottom {
+      padding-top: 4px !important;
+      padding-bottom: 4px !important;
+      min-height: 36px !important;
+    }
+    body, .pb-footer {
+      padding-bottom: 44px !important;
+    }
+    table.messages-table tr,
+    table.users-table tr {
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pb-footer {
+      padding-bottom: 80px !important;
+    }
+  }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="{{ request.url_for('admin:index') }}">Админка</a>
+      <!-- Удалена кнопка navbar-toggler и offcanvas-меню -->
+      <div class="navbar-nav ms-auto">
+        <div class="nav-item text-nowrap">
+          <a class="nav-link px-3" href="{{ request.url_for('admin:logout') }}">
+            Выйти
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <main class="py-4">
+      {% block main %}
+      {% endblock %}
+    </main>
+  </div>
+
+  <!-- Скрипты: только Tabler/SQLAdmin -->
+  <script type="text/javascript" src="{{ url_for('admin:statics', path='js/tabler.min.js') }}"></script>
+  <script type="text/javascript" src="{{ url_for('admin:statics', path='js/jquery.min.js') }}"></script>
+  <script type="text/javascript" src="{{ url_for('admin:statics', path='js/select2.full.min.js') }}"></script>
+  <script type="text/javascript" src="{{ url_for('admin:statics', path='js/flatpickr.min.js') }}"></script>
+  <script type="text/javascript" src="{{ url_for('admin:statics', path='js/main.js') }}"></script>
+  {% block tail %}{% endblock %}
+</body>
+</html>

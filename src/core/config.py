@@ -3,12 +3,15 @@ from pathlib import Path
 from typing import AsyncGenerator
 
 from dotenv import load_dotenv
+from fastapi.templating import Jinja2Templates
 from pydantic_settings import BaseSettings
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.orm import sessionmaker
 
 env_path = Path(__file__).parent.parent.parent / 'infra' / '.env'
 load_dotenv(env_path, override=True)
+
+templates = Jinja2Templates(directory="src/templates")
 
 
 class DatabaseSettings(BaseSettings):

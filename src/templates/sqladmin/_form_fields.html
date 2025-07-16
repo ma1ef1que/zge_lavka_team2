@@ -1,0 +1,19 @@
+<fieldset class="form-fieldset mb-4">
+  {% for field in form if field.name != 'images' %}
+    {{ render_form_fields([field]) }}
+  {% endfor %}
+  {% if model_view.identity == 'message' and form.images is defined %}
+    <div class="mb-3 form-group row">
+      {{ form.images.label(class_="form-label col-sm-2 col-form-label") }}
+      <div class="col-sm-10">
+        {{ form.images(class_="form-control", multiple=True) }}
+        {% for error in form.images.errors %}
+          <div class="invalid-feedback d-block">{{ error }}</div>
+        {% endfor %}
+        {% if form.images.description %}
+          <small class="text-muted">{{ form.images.description }}</small>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+</fieldset> 

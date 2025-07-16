@@ -6,35 +6,64 @@ from wtforms import (
     SelectField,
     StringField,
     TextAreaField,
+    validators,
 )
+
+from src.admin.constants import MAX_ID, NUMBER_TOO_LARGE, REQUIRED_FIELD
 
 
 class UserForm(Form):
     """Форма для создания и редактирования пользователей."""
 
-    username = StringField('Username')
-    password = PasswordField('Password')
+    username = StringField(
+        'Имя', [
+            validators.InputRequired(
+                message=REQUIRED_FIELD,
+            ),
+        ],
+    )
+    password = PasswordField(
+        'Пароль', [
+            validators.InputRequired(
+                message=REQUIRED_FIELD,
+            ),
+        ],
+    )
     role = SelectField(
-        'Role',
+        'Роль',
+        [validators.InputRequired(message=REQUIRED_FIELD)],
         choices=[
             ('user', 'Пользователь'),
             ('manager', 'Менеджер'),
             ('admin', 'Администратор'),
         ],
     )
-    telegram_id = IntegerField('Telegram Id')
+    telegram_id = IntegerField(
+        'Telegram Id',
+        validators=[
+            validators.InputRequired(message=REQUIRED_FIELD),
+            validators.NumberRange(
+                max=MAX_ID,
+                message=NUMBER_TOO_LARGE,
+            ),
+        ],
+    )
 
 
 class MessageForm(Form):
     """Форма для создания и редактирования сообщений."""
 
-    title = StringField('Title')
-    text = TextAreaField('Text')
+    title = StringField(
+        'Тема', [validators.InputRequired(message=REQUIRED_FIELD)],
+    )
+    text = TextAreaField(
+        'Текст', [validators.InputRequired(message=REQUIRED_FIELD)],
+    )
     images = MultipleFileField('Изображения (до 10 файлов)')
     parent_id = SelectField(
         'Родительское сообщение',
         coerce=int,
-        choices=[],
+        choices=[(0, 'Нет родителя')],
         default=0,
         validate_choice=False,
     )

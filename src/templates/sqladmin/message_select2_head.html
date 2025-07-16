@@ -1,0 +1,31 @@
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      $("#parent_id").select2({
+        placeholder: "Нет родителя",
+        allowClear: true,
+        minimumInputLength: 0,
+        width: "100%",
+    
+        ajax: {
+          url: "/admin/message/search",
+          dataType: "json",
+          delay: 250,
+          data: params => ({ term: params.term || "" }),   // ← передаём term
+          processResults: data => ({ results: data }),
+          cache: true
+        }
+      });
+    
+      /* подставляем уже выбранное значение (режим edit) */
+      const current = "{{ message.parent_id if message else '' }}";
+      if (current) {
+        $.getJSON("/admin/message/search", { term: "" }, function (data) {
+          const found = data.find(item => item.id == current);
+          if (found) {
+            const option = new Option(found.text, found.id, true, true);
+            $("#parent_id").append(option).trigger("change");
+          }
+        });
+      }
+    });
+    </script>

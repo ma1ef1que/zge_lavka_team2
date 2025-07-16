@@ -1,4 +1,7 @@
-from fastapi import APIRouter, Depends
+from fastapi import (
+    APIRouter,
+    Depends,
+)
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.api.validators import validate_message_exists
