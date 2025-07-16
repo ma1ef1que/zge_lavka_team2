@@ -19,7 +19,8 @@ async def validate_message_exists(
 
 
 async def validate_user_by_telegram_id(
-    session: AsyncSession, telegram_id: int,
+    session: AsyncSession,
+    telegram_id: int,
 ) -> UserRead:
     """Проверить существование и активность пользователя по telegram_id."""
     user = await get_user_by_telegram_id(session, telegram_id)

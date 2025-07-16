@@ -1,0 +1,8 @@
+NAVIGATE_CALLBACK = 'navigate:{id}:{page}'
+NAVIGATE_HOME_CALLBACK = 'navigate:1:0'
+START_CHAT_CALLBACK = 'start_chat'
+BACK_BUTTON_TEXT = '◀️ Назад'
+MORE_BUTTON_TEXT = '➡️ Ещё'
+HOME_BUTTON_TEXT = '🏠 В начало'
+START_CHAT_TEXT = '💬 Начать чат с HR'
+ADMIN_PANEL_TEXT = '⚙️ Админ-панель'

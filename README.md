@@ -38,6 +38,10 @@ pre-commit install
      cp .env.example .env
      ```
    - Отредактируйте `.env`, указав свои настройки (логин, пароль, имя БД, токен)
+   - Создайте в `.env` BOT_SECRET для верификации jwt токена:
+    ```bash
+    echo "BOT_SECRET=$(python -c 'import secrets; print(secrets.token_urlsafe(32))')" >> .env
+    ```
 
 2. **Запуск базы данных**
    - Выполните команду:

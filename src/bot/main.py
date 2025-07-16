@@ -5,7 +5,8 @@ from aiogram.fsm.storage.redis import RedisStorage
 from redis.asyncio import Redis
 
 from src.bot.config import config
-from src.bot.handlers import object_handlers
+from src.bot.handlers import navigation
+from src.bot.middlewares.auth import AuthMiddleware
 from src.bot.middlewares.logging import LoggingMiddleware, logger
 
 
@@ -23,8 +24,11 @@ async def main() -> None:
     dp = Dispatcher(storage=storage)
 
     dp.update.outer_middleware(LoggingMiddleware())
+    auth_middleware = AuthMiddleware(redis=redis)
+    dp.message.middleware(auth_middleware)
+    dp.callback_query.middleware(auth_middleware)
 
-    dp.include_router(object_handlers.router)
+    dp.include_router(navigation.router)
 
     try:
         logger.info('Запуск Telegram-бота...')

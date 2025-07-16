@@ -6,7 +6,8 @@ from src.schemas.user import UserRead
 
 
 async def get_user_by_telegram_id(
-    session: AsyncSession, telegram_id: int,
+    session: AsyncSession,
+    telegram_id: int,
 ) -> UserRead | None:
     """Получить активного пользователя по telegram_id."""
     result = await session.execute(

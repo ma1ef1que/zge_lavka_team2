@@ -39,4 +39,4 @@ class UserNotFoundHTTPException(MessageHTTPExceptions):
     """Ошибка отсутствия объекта пользователя в БД."""
 
     status_code = 404
-    detail = "Пользователь не найден"
+    detail = 'Пользователь не найден'

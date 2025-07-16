@@ -1,5 +1,3 @@
-from typing import List
-
 from pydantic import BaseModel
 
 from src.schemas.image import ImageRead
@@ -29,4 +27,4 @@ class MessageRead(MessageBase):
 
     images: list[ImageRead] = []
     parent_id: int | None = None
-    children: List[MessageReadChildren] = []
+    children: list[MessageReadChildren] = []

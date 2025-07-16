@@ -29,6 +29,7 @@ class Settings(BaseSettings):
     API_PORT: int = 8000
     UPLOADS: str = 'src/uploads/'  # путь к папке загрузок
     URL_UPLOADS: str = 'http://127.0.0.1:8000/uploads/'
+    BOT_SECRET: str = 'telegram_secret'
 
 
 db_settings = DatabaseSettings()

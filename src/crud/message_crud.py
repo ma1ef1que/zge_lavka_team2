@@ -6,10 +6,11 @@ from src.models.message import Message
 
 
 async def get_message_by_id(
-    db: AsyncSession, message_id: int,
+    session: AsyncSession,
+    message_id: int,
 ) -> Message | None:
     """Получить активное сообщение по ID с изображениями."""
-    result = await db.execute(
+    result = await session.execute(
         select(Message)
         .options(selectinload(Message.images))
         .where(Message.id == message_id, Message.is_active),
@@ -18,10 +19,11 @@ async def get_message_by_id(
 
 
 async def get_message_children(
-    db: AsyncSession, parent_id: int,
+    session: AsyncSession,
+    parent_id: int,
 ) -> Sequence[Message]:
     """Получить активные дочерние сообщения с изображениями."""
-    result = await db.execute(
+    result = await session.execute(
         select(Message)
         .options(selectinload(Message.images))
         .where(Message.parent_id == parent_id, Message.is_active),

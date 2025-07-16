@@ -17,6 +17,6 @@ class ImageRead(BaseModel):
     }
 
     @field_serializer('url', when_used='always')
-    def serialize_url(self,  _: Any) -> str:
+    def serialize_url(self, _: Any) -> str:
         """Полный URL для изображения на основе имени файла."""
         return settings.URL_UPLOADS + self.filename
