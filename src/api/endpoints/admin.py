@@ -119,6 +119,7 @@ async def message_new(
         )
         form.images.errors = [exc.detail]
         from src.api.run_fastapi import admin
+
         return await admin.templates.TemplateResponse(
             request,
             'sqladmin/message_new.html',
@@ -253,6 +254,7 @@ async def message_edit(
         form.title.errors = [exc.detail]
 
         from src.api.run_fastapi import admin
+
         stmt = (
             select(Message)
             .options(selectinload(Message.images))
@@ -260,8 +262,9 @@ async def message_edit(
         )
         result_msg = await session.execute(stmt)
         message = result_msg.scalars().first()
-        res = await session.execute(select(Message).where(
-            Message.is_active.is_(True),
+        res = await session.execute(
+            select(Message).where(
+                Message.is_active.is_(True),
             ),
         )
         parent_messages = res.scalars().all()
@@ -293,6 +296,7 @@ async def message_edit(
         )
         form.images.errors = [exc.detail]
         from src.api.run_fastapi import admin
+
         stmt = (
             select(Message)
             .options(selectinload(Message.images))
@@ -300,8 +304,9 @@ async def message_edit(
         )
         result_msg = await session.execute(stmt)
         message = result_msg.scalars().first()
-        res = await session.execute(select(Message).where(
-            Message.is_active.is_(True),
+        res = await session.execute(
+            select(Message).where(
+                Message.is_active.is_(True),
             ),
         )
         parent_messages = res.scalars().all()
@@ -337,6 +342,7 @@ async def message_edit(
             ),
         ]
         from src.api.run_fastapi import admin
+
         stmt = (
             select(Message)
             .options(selectinload(Message.images))
@@ -344,8 +350,9 @@ async def message_edit(
         )
         result_msg = await session.execute(stmt)
         message = result_msg.scalars().first()
-        res = await session.execute(select(Message).where(
-            Message.is_active.is_(True),
+        res = await session.execute(
+            select(Message).where(
+                Message.is_active.is_(True),
             ),
         )
         parent_messages = res.scalars().all()

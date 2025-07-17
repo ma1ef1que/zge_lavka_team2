@@ -5,6 +5,8 @@ from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.core.config import settings
+from src.core.test_data.messages_data import MESSAGES_DATA
+from src.core.test_data.users_data import USERS_DATA
 from src.models import Message, User, UserRole
 
 logger = logging.getLogger('uvicorn')
@@ -75,7 +77,7 @@ async def init_first_superuser(session: AsyncSession) -> None:
         username=settings.ADMIN_NAME,
         password=settings.ADMIN_PASSWORD,
         role=UserRole.ADMIN,
-        telegram_id=None,
+        telegram_id=settings.ADMIN_TELEGRAM_ID,
     )
 
 
@@ -88,3 +90,41 @@ async def init_first_bot(session: AsyncSession) -> None:
         role=UserRole.ADMIN,
         telegram_id=None,
     )
+
+
+async def seed_test_data(session: AsyncSession) -> None:
+    """Заполнить базу тестовыми данными."""
+    logger.info('Начало заполнения тестовыми данными')
+
+    result = await session.execute(select(Message.title))
+    existing_titles = {title for (title,) in result.all()}
+
+    new_messages = [
+        Message(**data)
+        for data in MESSAGES_DATA
+        if data['title'] not in existing_titles
+    ]
+
+    if new_messages:
+        session.add_all(new_messages)
+        logger.info('Добавлено %d тестовых сообщений', len(new_messages))
+    else:
+        logger.info('Нет новых сообщений для добавления')
+
+    added_users = 0
+    for user in USERS_DATA:
+        existing_user = await session.scalar(
+            select(User).where(User.username == user['username']),
+        )
+        if not existing_user:
+            await create_user_if_not_exists(
+                session=session,
+                username=user['username'],
+                password=user['password'],
+                role=user['role'],
+                telegram_id=user['telegram_id'],
+            )
+            added_users += 1
+    logger.info('Добавлено %d тестовых пользователей', added_users)
+
+    await session.commit()

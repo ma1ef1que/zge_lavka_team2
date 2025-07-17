@@ -43,6 +43,8 @@ class Settings(BaseSettings):
     # Автозаполнение БД
     ADMIN_NAME: str = 'admin'
     ADMIN_PASSWORD: str = 'admin123'
+    ADMIN_TELEGRAM_ID: int | None = None
+    TEST: bool = False
 
 
 db_settings = DatabaseSettings()
