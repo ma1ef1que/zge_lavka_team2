@@ -9,7 +9,7 @@ from src.core.lifespan import lifespan
 from src.core.openapi import custom_openapi
 
 app = FastAPI(lifespan=lifespan)
-app.openapi = custom_openapi
+app.openapi = lambda: custom_openapi(app)
 
 app.add_middleware(SessionMiddleware, secret_key=settings.SECRET_KEY, path='/')
 
