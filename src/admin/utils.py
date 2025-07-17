@@ -35,7 +35,8 @@ def render_admin_form(
         model_view = admin._views[model_view_identity]
     else:
         model_view = next(
-            v for v in admin._views
+            v
+            for v in admin._views
             if getattr(v, 'identity', None) == model_view_identity
         )
     context = {

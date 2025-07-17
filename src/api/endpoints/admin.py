@@ -48,6 +48,7 @@ async def admin_create_message_get(
 ) -> Any:
     """Возвращает форму создания нового сообщения в админке."""
     from src.api.run_fastapi import admin
+
     result = await session.execute(
         select(Message).where(Message.is_active.is_(True)),
     )
@@ -75,6 +76,7 @@ async def message_new(
 ) -> Any:
     """Обрабатывает создание нового сообщения в админке."""
     from src.api.run_fastapi import admin
+
     try:
         await validate_unique_message_title(session, title=title)
     except HTTPException as exc:
@@ -137,6 +139,7 @@ async def message_new(
         )
         form.images.errors = [MAX_IMAGES_ERROR]
         from src.api.run_fastapi import admin
+
         result = await session.execute(
             select(Message).where(
                 Message.is_active.is_(True),
@@ -170,7 +173,8 @@ async def message_new(
         session.add(img_obj)
     await session.commit()
     return RedirectResponse(
-        ADMIN_MESSAGE_LIST_URL, status_code=status.HTTP_303_SEE_OTHER,
+        ADMIN_MESSAGE_LIST_URL,
+        status_code=status.HTTP_303_SEE_OTHER,
     )
 
 
@@ -230,7 +234,9 @@ async def message_edit(
         raise MessageNotFoundHTTPException
     try:
         await validate_unique_message_title(
-            session, title=title, exclude_id=message_id,
+            session,
+            title=title,
+            exclude_id=message_id,
         )
     except HTTPException as exc:
         result = await session.execute(
@@ -245,6 +251,7 @@ async def message_edit(
             images=images,
         )
         form.title.errors = [exc.detail]
+
         from src.api.run_fastapi import admin
         stmt = (
             select(Message)
@@ -372,7 +379,8 @@ async def message_edit(
         session.add(img_obj)
     await session.commit()
     return RedirectResponse(
-        ADMIN_MESSAGE_LIST_URL, status_code=status.HTTP_303_SEE_OTHER,
+        ADMIN_MESSAGE_LIST_URL,
+        status_code=status.HTTP_303_SEE_OTHER,
     )
 
 

@@ -13,7 +13,7 @@ class MessageBase(BaseModel):
     class Config:
         """Конфигурация Pydantic: включить ORM режим."""
 
-        orm_mode = True
+        from_attributes = True
 
 
 class MessageReadChildren(MessageBase):

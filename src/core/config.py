@@ -11,7 +11,7 @@ from sqlalchemy.orm import sessionmaker
 env_path = Path(__file__).parent.parent.parent / 'infra' / '.env'
 load_dotenv(env_path, override=True)
 
-templates = Jinja2Templates(directory="src/templates")
+templates = Jinja2Templates(directory='src/templates')
 
 
 class DatabaseSettings(BaseSettings):
@@ -27,12 +27,22 @@ class DatabaseSettings(BaseSettings):
 class Settings(BaseSettings):
     """Настройки подключения к боту и апи."""
 
-    BOT_TOKEN: str
     API_HOST: str = '127.0.0.1'
     API_PORT: int = 8000
     UPLOADS: str = 'src/uploads/'  # путь к папке загрузок
     URL_UPLOADS: str = 'http://127.0.0.1:8000/uploads/'
-    BOT_SECRET: str = 'telegram_secret'
+    ADMIN_TEMPLATES_DIR: str = 'src/templates'
+    SECRET_KEY: str = 'secret-key'
+    # БОТ
+    BOT_NAME: str
+    BOT_TOKEN: str
+    # JWT
+    JWT_SECRET_KEY: str = SECRET_KEY
+    JWT_ALGORITHM: str = 'HS256'
+    JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
+    # Автозаполнение БД
+    ADMIN_NAME: str = 'admin'
+    ADMIN_PASSWORD: str = 'admin123'
 
 
 db_settings = DatabaseSettings()
@@ -49,7 +59,6 @@ SQLALCHEMY_DATABASE_URL = (
 
 engine = create_async_engine(
     SQLALCHEMY_DATABASE_URL,
-    # echo=True,
     pool_size=10,
     max_overflow=20,
     pool_pre_ping=True,

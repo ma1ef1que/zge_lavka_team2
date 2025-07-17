@@ -18,7 +18,8 @@ class BaseAdminView(ModelView):
         """Универсальный запрос для списка объектов любой модели."""
         query: Select = select(self.model)
         if hasattr(self.model, 'is_active') and hasattr(
-            self.model, 'created_at',
+            self.model,
+            'created_at',
         ):
             query = query.order_by(
                 case((self.model.is_active, 0), else_=1),

@@ -9,7 +9,8 @@ URL_GET_USER = config.BASE_URL + '/users/by-telegram/{}'
 
 
 async def get_user_by_telegram_id(
-        telegram_id: int, timeout_seconds: float,
+    telegram_id: int,
+    timeout_seconds: float,
 ) -> dict | None:
     """Получает пользователя по Telegram ID с авторизацией."""
     token = await token_manager.get_token()

@@ -17,7 +17,7 @@ async def get_message(
     """Получает и отправляет сообщение пользователю."""
     token = await token_manager.get_token()
     headers = {
-        "Authorization": f"Bearer {token}",
+        'Authorization': f'Bearer {token}',
     }
     async with httpx.AsyncClient() as client:
         detail_url = MESSAGE_DETAIL_URL.format(

@@ -58,11 +58,14 @@ class MessageAdmin(BaseAdminView, model=Message):
         pk = int(pk)
         async with self.session_maker() as session:
             msg: Message | None = (
-                await session.execute(
-                    select(Message)
-                    .where(Message.id == pk),
+                (
+                    await session.execute(
+                        select(Message).where(Message.id == pk),
+                    )
                 )
-            ).scalars().first()
+                .scalars()
+                .first()
+            )
             if msg is None:
                 raise HTTPException(status_code=404, detail='Not found')
             if not msg.is_active:

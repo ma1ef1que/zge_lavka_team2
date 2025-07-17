@@ -71,10 +71,12 @@ def build_message_keyboard(
     if nav_buttons:
         buttons.append(nav_buttons)
     if user_role in ['admin', 'manager']:
+        # from aiogram.types import WebAppInfo
         buttons.append([
             InlineKeyboardButton(
                 text=ADMIN_PANEL_TEXT,
-                callback_data=config.BASE_URL,  # Поменять на WebApp
+                callback_data=config.BASE_URL,
+                # web_app=WebAppInfo(url=config.BASE_URL)
             ),
         ])
     else:

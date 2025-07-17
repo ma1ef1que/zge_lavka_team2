@@ -16,14 +16,16 @@ class UserForm(Form):
     """Форма для создания и редактирования пользователей."""
 
     username = StringField(
-        'Имя', [
+        'Имя',
+        [
             validators.InputRequired(
                 message=REQUIRED_FIELD,
             ),
         ],
     )
     password = PasswordField(
-        'Пароль', [
+        'Пароль',
+        [
             validators.InputRequired(
                 message=REQUIRED_FIELD,
             ),
@@ -54,10 +56,12 @@ class MessageForm(Form):
     """Форма для создания и редактирования сообщений."""
 
     title = StringField(
-        'Тема', [validators.InputRequired(message=REQUIRED_FIELD)],
+        'Тема',
+        [validators.InputRequired(message=REQUIRED_FIELD)],
     )
     text = TextAreaField(
-        'Текст', [validators.InputRequired(message=REQUIRED_FIELD)],
+        'Текст',
+        [validators.InputRequired(message=REQUIRED_FIELD)],
     )
     images = MultipleFileField('Изображения (до 10 файлов)')
     parent_id = SelectField(

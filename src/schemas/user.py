@@ -22,4 +22,4 @@ class UserRead(BaseModel):
     class Config:
         """Конфигурация Pydantic-схемы: включить режим ORM."""
 
-        orm_mode = True
+        from_attributes = True

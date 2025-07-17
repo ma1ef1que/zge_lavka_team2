@@ -29,7 +29,10 @@ class UserAdmin(BaseAdminView, model=User):
         'is_active': 'Активен',
     }
     column_list = [
-        User.username, User.role, User.telegram_id, User.is_active,
+        User.username,
+        User.role,
+        User.telegram_id,
+        User.is_active,
     ]
     column_details_list = [
         User.username,
@@ -79,8 +82,7 @@ class UserAdmin(BaseAdminView, model=User):
                 username=data.get('username'),
                 telegram_id=data.get('telegram_id'),
                 exclude_id=(
-                    getattr(model, 'id', None)
-                    if not is_created else None
+                    getattr(model, 'id', None) if not is_created else None
                 ),
             )
             break
@@ -106,11 +108,7 @@ class UserAdmin(BaseAdminView, model=User):
     async def delete_model(self, request: Request, pk: int) -> None:
         """Удаляет пользователя по первичному ключу."""
         pk = int(pk)
-        stmt = (
-            update(User)
-            .where(User.id == pk)
-            .values(is_active=False)
-        )
+        stmt = update(User).where(User.id == pk).values(is_active=False)
         async with self.session_maker() as session:
             await session.execute(stmt)
             await session.commit()
