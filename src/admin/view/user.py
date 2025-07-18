@@ -27,6 +27,8 @@ class UserAdmin(BaseAdminView, model=User):
         'role': 'Роль',
         'telegram_id': 'Telegram ID',
         'is_active': 'Активен',
+        'created_at': 'Создан',
+        'updated_at': 'Обновлен',
     }
     column_list = [
         User.username,
@@ -46,6 +48,7 @@ class UserAdmin(BaseAdminView, model=User):
         (User.is_active, True),
         (User.created_at, True),
     ]
+    column_searchable_list = [User.username]
     form_columns = [
         User.username,
         User.password,
@@ -63,7 +66,7 @@ class UserAdmin(BaseAdminView, model=User):
 
     def is_action_allowed(self, request: Request, name: str) -> bool:
         """Определяет, разрешено ли действие для пользователя."""
-        if name == 'delete' or name == 'create' or name == 'edit':
+        if name in {'delete', 'create', 'edit'}:
             return request.session.get('role') == 'admin'
         return True
 

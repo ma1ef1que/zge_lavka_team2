@@ -4,6 +4,71 @@
 {% endmacro %}
 
 {% block main %}
+<style>
+  @media (max-width: 596px) {
+    html, body {
+      height: 100%;
+      min-height: 100%;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+    }
+    .col-12.pb-footer.d-flex.flex-column,
+    .card.d-flex.flex-column {
+      height: 100vh !important;
+      min-height: 0 !important;
+      flex: 1 1 auto !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .table-responsive.d-flex.flex-column {
+      display: flex !important;
+      flex-direction: column !important;
+      max-height: calc(100vh - 56px - 150px) !important;
+      height: calc(100vh - 56px - 150px) !important;
+      min-height: calc(100vh - 56px - 150px) !important
+      flex: 1 1 auto !important;
+      overflow-y: auto !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      padding-bottom: 170px !important;
+    }
+    .table.card-table {
+      height: 100% !important;
+      width: 100% !important;
+      margin: 0 !important;
+      border-collapse: separate !important;
+    }
+    .table.card-table > tbody {
+      display: flex !important;
+      flex-direction: column !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      flex: 1 1 auto !important;
+      gap: 0 !important;
+    }
+    .table.card-table > tbody > tr {
+      display: flex !important;
+      flex-direction: column !important;
+      flex: 1 1 0 !important;
+      min-height: 0 !important;
+      margin-bottom: 0 !important;
+    }
+    .card-footer.fixed-bottom {
+      position: fixed !important;
+      left: 0; right: 0; bottom: 0;
+      height: 118px !important;
+      min-height: 118px !important;
+      max-height: 118px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      z-index: 1050;
+    }
+    .card-body {
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+</style>
 <div class="col-12 pb-footer d-flex flex-column" style="min-height:0; flex:1 1 auto;">
   <div class="card d-flex flex-column" style="min-height:0; flex:1 1 auto;">
     <div class="card-header">
@@ -51,7 +116,7 @@
         {% endif %}
       </div>
     </div>
-    <div class="card-body border-bottom py-3 d-flex flex-column" style="min-height:0; flex:1 1 auto;">
+    <div class="card-body border-bottom py-3 d-flex flex-column" style="min-height:0; flex:0 0 auto;">
       <div class="d-flex justify-content-between">
         {% set allow_bulk = (model_view.can_delete and model_view.is_action_allowed(request, 'delete')) or model_view._custom_actions_in_list %}
         {% if allow_bulk %}
@@ -68,7 +133,7 @@
                    data-url="{{ url_for('admin:delete', identity=model_view.identity) }}"
                    data-bs-toggle="modal"
                    data-bs-target="#modal-delete">
-                  Удалить выбранные
+                  Деактивировать выбранные
                 </a>
               {% endif %}
               {# пользовательские bulk‑действия #}
@@ -114,36 +179,14 @@
       <table class="table card-table table-vcenter text-nowrap{% if model_view.identity=='message' %} messages-table{% elif model_view.identity=='user' %} users-table{% endif %}" style="height:100%; width:100%;">
         <thead>
         <tr>
-          <th class="w-1">
+          <th class="w-1 select-col">
             <input type="checkbox" id="select-all" class="form-check-input m-0">
           </th>
-          <th class="w-1"></th>
+          <th class="actions-col"></th>
 
           {# Шапка таблицы #}
           {% for name in model_view._list_prop_names %}
-            <th data-field="{{ name }}">
-              {% set label = label_for(name) %}
-              {% if name in model_view._sort_fields %}
-                {# Сортировка #}
-                {% set sortBy   = request.query_params.get('sortBy') %}
-                {% set sortDir  = request.query_params.get('sort','asc') %}
-                {% if sortBy==name and sortDir=='asc' %}
-                  <a href="{{ request.url.include_query_params(sort='desc') }}">
-                    <i class="fa-solid fa-arrow-up"></i> {{ label }}
-                  </a>
-                {% elif sortBy==name and sortDir=='desc' %}
-                  <a href="{{ request.url.include_query_params(sort='asc') }}">
-                    <i class="fa-solid fa-arrow-down"></i> {{ label }}
-                  </a>
-                {% else %}
-                  <a href="{{ request.url.include_query_params(sortBy=name, sort='asc') }}">
-                    {{ label }}
-                  </a>
-                {% endif %}
-              {% else %}
-                {{ label }}
-              {% endif %}
-            </th>
+            <th data-field="{{ name }}">{{ label_for(name) }}</th>
           {% endfor %}
         </tr>
         </thead>
@@ -151,78 +194,26 @@
         <tbody>
         {% for row in pagination.rows %}
           <tr>
-            {# Checkbox #}
-            <td>
-              <input type="hidden" value="{{ get_object_identifier(row) }}">
-              <input type="checkbox" class="form-check-input m-0 select-box">
-            </td>
-
-            {# Действия: глаза / карандаш / корзина #}
-            <td class="text-end d-flex flex-row align-items-center gap-1">
+            <td class="select-col select-mobile"><input type="hidden" value="{{ get_object_identifier(row) }}"><input type="checkbox" class="form-check-input m-0 select-box"></td>
+            <td class="actions-col actions-mobile align-middle d-flex flex-row align-items-center gap-1 text-end">
               {% if model_view.can_view_details %}
-                <a href="{{ model_view._build_url_for('admin:details', request, row) }}"
-                   data-bs-toggle="tooltip" title="Просмотр">
-                  <i class="fa-solid fa-eye me-1"></i>
-                </a>
+                <a href="{{ model_view._build_url_for('admin:details', request, row) }}" title="Просмотр"><i class="fa-solid fa-eye"></i></a>
               {% endif %}
-
-
               {% if model_view.can_edit and model_view.is_action_allowed(request,'delete') %}
                 {% if model_view.identity=='message' %}
-                  <a href="/admin/message/edit/{{ row.id }}"
-                     data-bs-toggle="tooltip" title="Редактировать">
-                    <i class="fa-solid fa-pen-to-square me-1"></i>
-                  </a>
+                  <a href="/admin/message/edit/{{ row.id }}" title="Редактировать"><i class="fa-solid fa-pen-to-square"></i></a>
                 {% else %}
-                  <a href="{{ model_view._build_url_for('admin:edit', request, row) }}"
-                     data-bs-toggle="tooltip" title="Редактировать">
-                    <i class="fa-solid fa-pen-to-square me-1"></i>
-                  </a>
+                  <a href="{{ model_view._build_url_for('admin:edit', request, row) }}" title="Редактировать"><i class="fa-solid fa-pen-to-square"></i></a>
                 {% endif %}
               {% endif %}
-
               {% if model_view.can_delete and model_view.is_action_allowed(request,'delete') %}
-                <a data-bs-toggle="modal" data-bs-target="#modal-delete"
-                   data-name="{{ model_view.name }}"
-                   data-pk="{{ get_object_identifier(row) }}"
-                   data-url="{{ model_view._url_for_delete(request,row) }}"
-                   title="Удалить">
-                  <i class="fa-solid fa-trash me-1"></i>
-                </a>
+                <a data-bs-toggle="modal" data-bs-target="#modal-delete" data-name="{{ model_view.name }}" data-pk="{{ get_object_identifier(row) }}" data-url="{{ model_view._url_for_delete(request,row) }}" title="Деактивировать"><i class="fa-solid fa-trash"></i></a>
               {% endif %}
             </td>
-
-            {# Данные строк #}
             {% for name in model_view._list_prop_names %}
               {% set value, formatted_value = model_view.get_list_value(row, name) %}
               {% set lbl = label_for(name) %}
-
-              {# Для Messages скрываем id и parent_id на моб #}
-              {% if model_view.identity=='message' and name in ['id','parent_id'] %}
-                <td data-field="{{ name }}" data-label="{{ lbl }}" class="d-none d-md-table-cell">
-                  {{ formatted_value }}
-                </td>
-
-              {% elif name in model_view._relation_names %}
-                {% if is_list(value) %}
-                  <td data-field="{{ name }}" data-label="{{ lbl }}">
-                    {% for elem, f in zip(value, formatted_value) %}
-                      <a href="{{ model_view._build_url_for('admin:details', request, elem) }}">({{ f }})</a>
-                    {% endfor %}
-                  </td>
-                {% else %}
-                  <td data-field="{{ name }}" data-label="{{ lbl }}">
-                    <a href="{{ model_view._url_for_details_with_prop(request, row, name) }}">
-                      {{ formatted_value }}
-                    </a>
-                  </td>
-                {% endif %}
-
-              {% else %}
-                <td data-field="{{ name }}" data-label="{{ lbl }}">
-                  {{ formatted_value }}
-                </td>
-              {% endif %}
+              <td data-field="{{ name }}" data-label="{{ lbl }}">{{ formatted_value }}</td>
             {% endfor %}
           </tr>
         {% endfor %}

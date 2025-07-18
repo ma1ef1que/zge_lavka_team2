@@ -1,25 +1,113 @@
 {% extends "sqladmin/base.html" %}
 
+{% block head %}
+  {{ super() }}
+  <style>
+    html, body {
+      height: 100%;
+      min-height: 100%;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+    }
+    .container.login-viewport {
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      height: 100vh !important;
+      min-height: 100vh !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      box-sizing: border-box;
+    }
+    .logout-link, .header-logout, a[href*="logout"], a[onclick*="logout"] {
+      display: none !important;
+    }
+    .login-card {
+      max-width: 400px;
+      width: 100%;
+      margin: 0 auto !important;
+      box-sizing: border-box;
+      padding: 0 16px !important;
+    }
+    @media (max-width: 575.98px) {
+      .login-card {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 8px !important;
+      }
+    }
+    @media (max-width: 575.98px) {
+      .login-card {
+        padding: 8px 8px !important;
+      }
+      .login-card .mb-3 {
+        margin-bottom: 8px !important;
+      }
+      .login-card .mb-4 {
+        margin-bottom: 12px !important;
+      }
+    }
+    @media (max-width: 575.98px) {
+      .login-viewport {
+        align-items: flex-start !important;
+        padding-top: 30px !important;
+        min-height: calc(100vh - 56px) !important;
+      }
+    }
+    @media (min-width: 575.98px) {
+      .login-viewport {
+        align-items: flex-start !important;
+        padding-top: 215px !important;
+        min-height: calc(100vh - 56px) !important;
+      }
+    }
+    @media (max-width: 575.98px) {
+      .login-card {
+        max-width: 380px !important;
+        max-height: 288px !important;
+        height: auto !important;
+        overflow: auto !important;
+        padding: 0 8px !important;
+        padding-top: 5px !important;
+        margin: auto !important;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .login-viewport {
+        align-items: center !important;
+        min-height: 100vh !important;
+        padding-top: 0 !important;
+      }
+    }
+  </style>
+{% endblock %}
+
 {% block main %}
-<div class="container d-flex justify-content-center align-items-center" style="min-height: 70vh;">
-  <div class="card shadow p-4" style="min-width: 340px; max-width: 400px; width: 100%;">
-    <h2 class="mb-4 text-center">Вход в админку</h2>
-    <form method="post">
-      <div class="mb-3">
-        <label for="username" class="form-label">Логин</label>
-        <input type="text" class="form-control" id="username" name="username" required autofocus>
-      </div>
-      <div class="mb-3">
-        <label for="password" class="form-label">Пароль</label>
-        <input type="password" class="form-control" id="password" name="password" required>
-      </div>
-      {% if error %}
-      <div class="alert alert-danger" role="alert">
-        {{ error }}
-      </div>
-      {% endif %}
-      <button type="submit" class="btn btn-primary w-100">Войти</button>
-    </form>
+<div class="login-viewport d-flex justify-content-center align-items-center">
+  <div class="container" style="max-width: 400px;">
+    <div class="card shadow p-4 login-card">
+      <h2 class="mb-4 mt-3 text-center">Вход в админку</h2>
+      <form method="post">
+        <div class="mb-3">
+          <label for="username" class="form-label">Логин</label>
+          <input type="text" class="form-control" id="username" name="username" required autofocus>
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Пароль</label>
+          <input type="password" class="form-control" id="password" name="password" required>
+        </div>
+        {% if error %}
+        <div class="alert alert-danger" role="alert">
+          {{ error }}
+        </div>
+        {% endif %}
+        <button type="submit" class="btn btn-primary w-100">Войти</button>
+      </form>
+    </div>
   </div>
 </div>
 {% endblock %}

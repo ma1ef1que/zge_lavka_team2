@@ -49,6 +49,7 @@ class MessageAdmin(BaseAdminView, model=Message):
         Message.is_active,
     ]
     column_filters = [Message.is_active]
+    column_searchable_list = [Message.title]
     can_delete = True
     can_create = False
     form = MessageForm

@@ -12,7 +12,7 @@
     <div class="col-12 col-md-10 col-lg-8">
       <div class="card shadow-sm">
         <div class="card-header bg-primary text-white">
-          <h3 class="card-title mb-0">Создать Cообщение</h3>
+          <h3 class="card-title mb-0">Создать Сообщение</h3>
         </div>
         <div class="card-body border-bottom py-3">
           <form action="/admin/message/new" method="POST" enctype="multipart/form-data">
@@ -22,7 +22,7 @@
               {% endif %}
             </div>
             <fieldset class="form-fieldset mb-4">
-              {% include "sqladmin/message_form_body.html" %}
+              {{ render_form_fields(form) }}
             </fieldset>
             <div class="row align-items-center">
               <div class="col-12 col-md-4 mb-2 mb-md-0">
@@ -31,7 +31,9 @@
                 </a>
               </div>
               <div class="col-12 col-md-8">
-                <button type="submit" class="btn btn-primary w-100">Создать</button>
+                <div class="btn-group w-100 flex-wrap" role="group">
+                  <button type="submit" class="btn btn-primary w-100">Создать</button>
+                </div>
               </div>
             </div>
           </form>

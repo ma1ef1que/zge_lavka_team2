@@ -42,6 +42,7 @@ class CustomAuth(AuthenticationBackend):
             user = result.scalar_one_or_none()
             if (
                 user
+                and user.is_active
                 and bcrypt.verify(password, user.password)
                 and user.role in [UserRole.ADMIN, UserRole.MANAGER]
             ):
