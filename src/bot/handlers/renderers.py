@@ -8,9 +8,8 @@ from src.bot.constants import (
     NAVIGATE_HOME_CALLBACK,
 )
 from src.bot.handlers.inline_keyboards import build_message_keyboard
-from src.schemas.message import MessageRead
 
-UPLOAD_IMAGE_URL = config.BASE_URL + '/uploads/{filename}'
+UPLOAD_IMAGE_URL = config.DOMAIN_NAME + '/uploads/{filename}'
 MAX_IMAGES = 10
 HR_TEXT = 'Заполни форму и мы поможем тебе  https://forms.yandex.ru/surveys/13726809.cf72b87f7de3ca3f11c215f9e886e197772e5d21/'
 
@@ -28,22 +27,22 @@ class MessageRenderer:
     async def render_message(
         self,
         chat_id: int,
-        msg: MessageRead,
+        msg: dict,
         page: int = 0,
         delete_previous: types.Message | None = None,
         user_role: str = 'user',
     ) -> None:
         """Отправляет сообщение с текстом и ссылками на изображения."""
-        children = msg.children or []
+        children = msg['children'] or []
         total = len(children)
 
         image_urls = [
             UPLOAD_IMAGE_URL.format(
                 base=config.BASE_URL,
-                filename=img.filename,
+                filename=img['filename'],
             )
-            for img in msg.images
-            if img.filename
+            for img in msg['images']
+            if img['filename']
         ][:MAX_IMAGES]
 
         images = (
@@ -57,16 +56,18 @@ class MessageRenderer:
 
         keyboard = build_message_keyboard(
             messages=children,
-            current_id=msg.id,
-            parent_id=msg.parent_id,
+            current_id=msg['id'],
+            parent_id=msg['parent_id'],
             page=page,
             total=total,
-            show_home=msg.id != 1 or page > 0,
+            show_home=msg['id'] != 1 or page > 0,
             user_role=user_role,
         )
 
         content = (
-            f'<b>{msg.title}</b>\n\n{msg.text}' if msg.text else msg.title
+            f'<b>{msg["title"]}</b>\n\n{msg["text"]}'
+            if msg['text']
+            else msg['title']
         )
         if images:
             content += f'\n\n{images}'

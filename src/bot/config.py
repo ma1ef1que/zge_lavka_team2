@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     BOT_TOKEN: str
     BOT_NAME: str
     BASE_URL: str = 'http://127.0.0.1:8000'
+    DOMAIN_NAME: str = 'http://127.0.0.1:8000'
     JWT_SECRET_KEY: str
     JWT_ALGORITHM: str
     JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int

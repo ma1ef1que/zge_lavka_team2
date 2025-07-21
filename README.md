@@ -1,6 +1,8 @@
-# Шаблон для проектов со стилизатором Ruff
 
-## Основное
+
+## Запуск проекта для разработки со стилизатором Ruff
+
+### Основное
 
 1. Базовая версия Python - 3.11.
 2. В файле `requirements_style.txt` находятся зависимости для стилистики.
@@ -8,7 +10,7 @@
 4. В файле `src/requirements.txt` прописываются базовые зависимости.
 5. В каталоге `infra` находятся настроечные файлы проекта. Здесь же размещать файлы для docker compose.
 
-## Стилистика
+### Стилистика
 
 Для стилизации кода используется пакеты `Ruff` и `Pre-commit`
 
@@ -29,7 +31,7 @@ pre-commit install
 ```
 
 
-## Инструкция по запуску PostgreSQL и Redis в Docker
+### Инструкция по запуску PostgreSQL и Redis в Docker
 
 1. **Настройка переменных окружения**
    - Перейдите в директорию `infra/`
@@ -91,31 +93,61 @@ No known vulnerabilities found
 pip-chill > src/requirements.txt
 ```
 
-## Запуск приложений
-### FastAPI (веб-админка)
+### Запуск приложений
+**FastAPI (веб-админка)**
 
 ```
 python -m uvicorn src.api.run_fastapi:app --reload
 ```
 
-### Telegram бот
+**Telegram бот**
 ```
 python -m src.bot.main
 ```
 
-## Миграции
-### Создание новой миграции
+### Миграции
+**Создание новой миграции**
 
 ```
 alembic revision --autogenerate -m "описание изменений"
 ```
-### Применение миграций
+**Применение миграций**
 
 ```
 alembic upgrade head
 ```
-### Откат миграции
+**Откат миграции**
 
 ```
 alembic downgrade -1
 ```
+
+
+## Запуск локально Docker Compose
+Для проверки работоспособности проекта перед отправкой на удалённый сервер реализован локальный запуск
+- для этого перейдите в директорию ```infra/```
+- заполните ```.env.pre-production``` по образцу ```.env.pre-production.example```
+- Выполните команду: 
+```bash
+docker compose -f docker-compose.pre-production.yml up -d
+```
+Для остановки
+```bash
+docker compose -f docker-compose.pre-production.yml down
+```
+## Деплой Docker-Compos
+Для сборки собственных образов необходимо иметь аккаунт на https://hub.docker.com/
+Сборка собственных образов и отправка на `dockerhub`.
+Из корневой директории проекта необходимо выполнить команды:
+```bash
+docker build -f infra/backend.Dockerfile -t you_docker_name/hr-backend:latest .
+docker push you_docker_name/hr-backend:latest
+
+docker build -f infra/bot.Dockerfile -t you_docker_name/hr-bot:latest .
+docker push you_docker_name/hr-bot:latest
+
+docker build -f infra/gateway.Dockerfile -t you_docker_name/hr-gateway:latest .
+docker push you_docker_name/hr-gateway:latest
+```
+
+Измените названия образов на собственные в `docker-compose.production.yml` и можно его отправить на ваш удалённый сервер любым удобным образом. В директории с `docker-compose.production.yml` необходимо создать `.env.production` по образцу `infra/.env.production`

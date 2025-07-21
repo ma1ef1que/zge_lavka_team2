@@ -1,0 +1,106 @@
+name: HR-production
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: postgres_db_hr
+    env_file:
+      - .env.production
+    environment:
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/pgdata
+    command: >
+      postgres -c max_connections=1000
+               -c shared_buffers=256MB
+               -c effective_cache_size=768MB
+               -c maintenance_work_mem=64MB
+               -c checkpoint_completion_target=0.7
+               -c wal_buffers=16MB
+               -c default_statistics_target=100
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+    networks:
+    - app_network
+
+  redis:
+    image: redis:6.2-alpine
+    container_name: project_redis_hr
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+    networks:
+    - app_network
+
+
+  backend:
+    image: valera1991/hr-backend:latest
+    container_name: backend_hr
+    env_file:
+      - .env.production
+    ports:
+    - "8000:8000"
+    volumes:
+      - backend_uploads:/app/src/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - app_network
+
+
+  bot:
+    image: valera1991/hr-bot:latest
+    container_name: bot_hr
+    env_file:
+      - .env.production
+    depends_on:
+      - backend
+      - redis
+    restart: unless-stopped
+    networks:
+      - app_network
+
+
+  nginx:
+    image: valera1991/hr-gateway:latest
+    container_name: nginx_hr
+    ports:
+      - "8080:8080"
+    volumes:
+      - backend_uploads:/app/uploads
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - app_network
+
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  backend_uploads:
+    driver: local
+
+
+networks:
+  app_network:
+    driver: bridge

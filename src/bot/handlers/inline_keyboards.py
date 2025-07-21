@@ -1,4 +1,8 @@
-from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
+from aiogram.types import (
+    InlineKeyboardButton,
+    InlineKeyboardMarkup,
+    WebAppInfo,
+)
 
 from src.bot.config import config
 from src.bot.constants import (
@@ -12,14 +16,13 @@ from src.bot.constants import (
     START_CHAT_CALLBACK,
     START_CHAT_TEXT,
 )
-from src.models.message import Message
 
 MAX_BUTTONS = 10
 MAX_BUTTON_TEXT_LENGTH = 60
 
 
 def build_message_keyboard(
-    messages: list[Message],
+    messages: list[dict],
     current_id: int,
     parent_id: int | None,
     page: int,
@@ -41,8 +44,8 @@ def build_message_keyboard(
     buttons = [
         [
             InlineKeyboardButton(
-                text=truncate(msg.title, MAX_BUTTON_TEXT_LENGTH),
-                callback_data=NAVIGATE_CALLBACK.format(id=msg.id, page=0),
+                text=truncate(msg['title'], MAX_BUTTON_TEXT_LENGTH),
+                callback_data=NAVIGATE_CALLBACK.format(id=msg['id'], page=0),
             ),
         ]
         for msg in current_messages
@@ -90,12 +93,10 @@ def build_message_keyboard(
     if second_row_buttons:
         buttons.append(second_row_buttons)
     if user_role in ['admin', 'manager']:
-        # from aiogram.types import WebAppInfo
         buttons.append([
             InlineKeyboardButton(
                 text=ADMIN_PANEL_TEXT,
-                callback_data=config.BASE_URL,
-                # web_app=WebAppInfo(url=config.BASE_URL)
+                web_app=WebAppInfo(url=config.DOMAIN_NAME),
             ),
         ])
     else:
