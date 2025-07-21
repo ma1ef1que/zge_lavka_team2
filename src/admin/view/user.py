@@ -1,8 +1,10 @@
 from typing import Any
 
-from fastapi import Request
+from fastapi import HTTPException, Request, status
 from passlib.hash import bcrypt
+from sqladmin import action
 from sqlalchemy import select, update
+from starlette.responses import RedirectResponse
 
 from src.admin.forms import UserForm
 from src.admin.validators import (
@@ -64,9 +66,39 @@ class UserAdmin(BaseAdminView, model=User):
     form = UserForm
     column_filters = [User.id]
 
+    @action(
+        name='restore',
+        label='Активировать',
+        add_in_detail=True,
+    )
+    async def restore(self, request: Request) -> RedirectResponse:
+        """Активирует выбранные объекты."""
+        if request.session.get('role') != 'admin':
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+            )
+        pks_str = request.query_params.get('pks')
+        if pks_str:
+            pks = [int(pk) for pk in pks_str.split(',') if pk]
+            async with self.session_maker() as session:
+                await session.execute(
+                    update(self.model)
+                    .where(self.model.id.in_(pks))
+                    .values(is_active=True),
+                )
+                await session.commit()
+
+        referer = request.headers.get('referer')
+        if referer:
+            return RedirectResponse(referer)
+
+        return RedirectResponse(
+            request.url_for('admin:list', identity=self.identity),
+        )
+
     def is_action_allowed(self, request: Request, name: str) -> bool:
         """Определяет, разрешено ли действие для пользователя."""
-        if name in {'delete', 'create', 'edit'}:
+        if name in {'delete', 'create', 'edit', 'restore'}:
             return request.session.get('role') == 'admin'
         return True
 

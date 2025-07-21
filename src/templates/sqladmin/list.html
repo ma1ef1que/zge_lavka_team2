@@ -120,40 +120,48 @@
       <div class="d-flex justify-content-between">
         {% set allow_bulk = (model_view.can_delete and model_view.is_action_allowed(request, 'delete')) or model_view._custom_actions_in_list %}
         {% if allow_bulk %}
+          {% set ns = namespace(has_any_action=false) %}
+          {% if model_view.can_delete and model_view.is_action_allowed(request, 'delete') %}
+            {% set ns.has_any_action = true %}
+          {% endif %}
+          {% if not ns.has_any_action %}
+            {% for act, label in model_view._custom_actions_in_list.items() %}
+              {% if model_view.is_action_allowed(request, act) %}
+                {% set ns.has_any_action = true %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+          {% if allow_bulk and ns.has_any_action %}
           <div class="dropdown col-4">
-            <button class="btn btn-light dropdown-toggle"
-                    data-bs-toggle="dropdown">
+              <button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown">
               Действия
             </button>
             <div class="dropdown-menu">
               {% if model_view.can_delete and model_view.is_action_allowed(request, 'delete') %}
-                <a class="dropdown-item"
-                   id="action-delete"
-                   data-name="{{ model_view.name }}"
-                   data-url="{{ url_for('admin:delete', identity=model_view.identity) }}"
-                   data-bs-toggle="modal"
+                <a class="dropdown-item" id="action-delete" data-name="{{ model_view.name }}"
+                  data-url="{{ url_for('admin:delete', identity=model_view.identity) }}" data-bs-toggle="modal"
                    data-bs-target="#modal-delete">
                   Деактивировать выбранные
                 </a>
               {% endif %}
               {# пользовательские bulk‑действия #}
               {% for act,label in model_view._custom_actions_in_list.items() %}
+                {% if model_view.is_action_allowed(request, act) %}
                 {% if act in model_view._custom_actions_confirmation %}
-                  <a class="dropdown-item"
-                     data-bs-toggle="modal"
-                     data-bs-target="#modal-confirmation-{{ act }}">
+                <a class="dropdown-item" data-bs-toggle="modal" data-bs-target="#modal-confirmation-{{ act }}">
                     {{ label }}
                   </a>
                 {% else %}
-                  <a class="dropdown-item"
-                     id="action-custom-{{ act }}"
+                <a class="dropdown-item" id="action-custom-{{ act }}"
                      data-url="{{ model_view._url_for_action(request, act) }}">
                     {{ label }}
                   </a>
                 {% endif %}
+                {% endif %}
               {% endfor %}
             </div>
           </div>
+          {% endif %}
         {% else %}
           <div class="col-4"></div>
         {% endif %}

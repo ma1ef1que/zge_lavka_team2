@@ -9,86 +9,93 @@
   text-align: center !important;
   vertical-align: middle !important;
 }
-@media (max-width: 600px) {
-  .card-table thead th {
-    font-size: 1.12rem !important;
-    font-weight: 700 !important;
-    padding: 8px 6px !important;
+
+@media (max-width: 768px) {
+  .details-table thead {
+    display: none;
   }
-  .details-table {
-    font-size: 1.08rem !important;
-    border: none !important;
-  }
-  .details-table th, .details-table td {
-    display: block !important;
-    width: 100% !important;
-    box-sizing: border-box;
-    padding: 8px 6px !important;
-    font-size: 1.08rem !important;
-    text-align: left !important;
-    border: none !important;
-    word-break: break-word !important;
-    white-space: pre-line !important;
-  }
+
   .details-table tr {
-    display: block !important;
-    margin-bottom: 16px !important;
-    background: #fff !important;
-    border-radius: 8px !important;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-    border: none !important;
-    padding: 0 !important;
+    display: block;
+    margin-bottom: 1rem;
+    border: 1px solid #e9ecef;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    background-color: #fff;
   }
-  .details-table th {
-    font-weight: bold !important;
-    color: #1a1a1a !important;
-    background: #f8f9fa !important;
-    font-size: 1.12rem !important;
-    padding-bottom: 2px !important;
-  }
+
   .details-table td {
-    padding-top: 0 !important;
-    color: #222 !important;
+    display: block;
+    width: 100%;
+    text-align: left !important;
+    border: none;
+    padding: 0.5rem 1rem;
+    white-space: pre-wrap;
+    word-break: break-word;
   }
+
+  .details-table td:first-child {
+    background-color: #f8f9fa;
+    font-weight: bold;
+    color: #495057;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #e9ecef;
+  }
+
+  .details-table td:last-child {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
   .images_preview {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    gap: 10px !important;
-    overflow-x: auto !important;
-    padding-bottom: 8px !important;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 8px 0;
+    margin: -0.5rem -1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 0.5rem;
   }
+
   .images_preview img {
-    width: 120px !important;
-    height: 120px !important;
-    min-width: 120px !important;
-    min-height: 120px !important;
-    max-width: 120px !important;
-    max-height: 120px !important;
-    border-radius: 6px !important;
-    object-fit: cover !important;
+    width: 100px;
+    height: 100px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
   }
+
   .col-12 {
-    min-height: 0 !important;
-    overflow-y: auto !important;
-    padding-bottom: 150px !important; /* чтобы контент не попадал под футер */
+    padding-bottom: 120px !important;
   }
+
+  .card-body {
+    padding: 0.5rem !important;
+    background-color: #f8f9fa;
+  }
+  .card {
+    border: none !important;
+    box-shadow: none !important;
+  }
+
   .card-footer.fixed-bottom .btn {
-    font-size: 1.08rem !important;
-    padding: 14px 0 !important;
-    margin-bottom: 0 !important;
-    border-radius: 8px !important;
+    font-size: 1.08rem;
+    padding: 14px 0;
+    margin-bottom: 0;
+    border-radius: 8px;
   }
+
   .card-footer.fixed-bottom .d-grid {
-    gap: 1px !important;
+    gap: 8px !important;
   }
+
   .card-title {
-    text-align: center !important;
-    font-weight: 800 !important;
-    font-size: 1.18rem !important;
-    width: 100% !important;
-    display: block !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.18rem;
   }
 }
 </style>
@@ -159,7 +166,7 @@
     <a href="{{ url_for('admin:list', identity=model_view.identity) }}" class="btn btn-secondary w-100 w-md-auto mb-2 mb-md-0">
       Назад
     </a>
-    {% if model_view.can_delete and model_view.is_action_allowed(request, 'delete') %}
+    {% if model_view.can_delete and model_view.is_action_allowed(request, 'delete') and model.is_active %}
     <a href="#" data-name="{{ model_view.name }}" data-pk="{{ get_object_identifier(model) }}" data-url="{{ model_view._url_for_delete(request, model) }}" data-bs-toggle="modal" data-bs-target="#modal-delete" class="btn btn-danger w-100 w-md-auto mb-2 mb-md-0">
       Деактивировать
     </a>
@@ -176,6 +183,11 @@
       {% endif %}
     {% endif %}
     {% for custom_action,label in model_view._custom_actions_in_detail.items() %}
+      {% if custom_action == "restore" and not model.is_active and model_view.is_action_allowed(request, 'restore') %}
+      <a href="{{ model_view._url_for_action(request, custom_action) }}?pks={{ get_object_identifier(model) }}" class="btn btn-success w-100 w-md-auto mb-2 mb-md-0">
+        Активировать
+      </a>
+      {% elif custom_action != "restore" %}
       {% if custom_action in model_view._custom_actions_confirmation %}
       <a href="#" class="btn btn-secondary w-100 w-md-auto mb-2 mb-md-0" data-bs-toggle="modal" data-bs-target="#modal-confirmation-{{ custom_action }}">
         {{ label }}
@@ -184,6 +196,7 @@
       <a href="{{ model_view._url_for_action(request, custom_action) }}?pks={{ get_object_identifier(model) }}" class="btn btn-secondary w-100 w-md-auto mb-2 mb-md-0">
         {{ label }}
       </a>
+        {% endif %}
       {% endif %}
     {% endfor %}
   </div>

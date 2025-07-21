@@ -26,5 +26,5 @@ class BaseAdminView(ModelView):
                 desc(self.model.created_at),
             )
         elif hasattr(self.model, 'created_at'):
-            query = query.order_by(desc(self.model.created_at))
+            return query.order_by(desc(self.model.created_at))
         return query
