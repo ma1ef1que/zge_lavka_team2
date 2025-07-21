@@ -5,6 +5,7 @@ from src.bot.constants import (
     ADMIN_PANEL_TEXT,
     BACK_BUTTON_TEXT,
     HOME_BUTTON_TEXT,
+    LAST_MESSAGES_BUTTON_TEXT,
     MORE_BUTTON_TEXT,
     NAVIGATE_CALLBACK,
     NAVIGATE_HOME_CALLBACK,
@@ -33,6 +34,10 @@ def build_message_keyboard(
             text if len(text) <= max_length else text[: max_length - 1] + '…'
         )
 
+    start = page * MAX_BUTTONS
+    end = start + MAX_BUTTONS
+    current_messages = messages[start:end]
+
     buttons = [
         [
             InlineKeyboardButton(
@@ -40,19 +45,31 @@ def build_message_keyboard(
                 callback_data=NAVIGATE_CALLBACK.format(id=msg.id, page=0),
             ),
         ]
-        for msg in messages
+        for msg in current_messages
     ]
 
-    nav_buttons = []
+    first_row_buttons = []
+    second_row_buttons = []
+
     if parent_id:
-        nav_buttons.append(
+        first_row_buttons.append(
             InlineKeyboardButton(
                 text=BACK_BUTTON_TEXT,
                 callback_data=NAVIGATE_CALLBACK.format(id=parent_id, page=0),
             ),
         )
+    if page > 0:
+        first_row_buttons.append(
+            InlineKeyboardButton(
+                text=LAST_MESSAGES_BUTTON_TEXT,
+                callback_data=NAVIGATE_CALLBACK.format(
+                    id=current_id,
+                    page=page - 1,
+                ),
+            ),
+        )
     if (page + 1) * MAX_BUTTONS < total:
-        nav_buttons.append(
+        first_row_buttons.append(
             InlineKeyboardButton(
                 text=MORE_BUTTON_TEXT,
                 callback_data=NAVIGATE_CALLBACK.format(
@@ -62,14 +79,16 @@ def build_message_keyboard(
             ),
         )
     if show_home:
-        nav_buttons.append(
+        second_row_buttons.append(
             InlineKeyboardButton(
                 text=HOME_BUTTON_TEXT,
                 callback_data=NAVIGATE_HOME_CALLBACK,
             ),
         )
-    if nav_buttons:
-        buttons.append(nav_buttons)
+    if first_row_buttons:
+        buttons.append(first_row_buttons)
+    if second_row_buttons:
+        buttons.append(second_row_buttons)
     if user_role in ['admin', 'manager']:
         # from aiogram.types import WebAppInfo
         buttons.append([

@@ -12,7 +12,7 @@ from src.schemas.message import MessageRead
 
 UPLOAD_IMAGE_URL = config.BASE_URL + '/uploads/{filename}'
 MAX_IMAGES = 10
-HR_TEXT = 'Напишите свой вопрос, и HR свяжется с вами.'
+HR_TEXT = 'Заполни форму и мы поможем тебе  https://forms.yandex.ru/surveys/13726809.cf72b87f7de3ca3f11c215f9e886e197772e5d21/'
 
 
 class MessageRenderer:
@@ -48,7 +48,7 @@ class MessageRenderer:
 
         images = (
             '\n'.join(
-                f'<a href="{url}">{url.split("/")[-1]}</a>'
+                f'<a href="{url}">{url}</a>'
                 for url in image_urls
             )
             if image_urls

@@ -63,6 +63,6 @@ async def navigate_callback(callback: CallbackQuery, user: dict) -> None:
 
 @router.callback_query(F.data == 'start_chat')
 async def start_chat_callback(callback: CallbackQuery) -> None:
-    """Обрабатывает кнопку 'Начать чат с HR'."""
+    """Обрабатывает кнопку 'Если не нашел ответ на свой вопрос'."""
     renderer = MessageRenderer(bot=callback.bot)
     await renderer.show_hr_info(callback)
