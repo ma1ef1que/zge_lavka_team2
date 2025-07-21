@@ -13,8 +13,7 @@ from src.bot.middlewares.logging import LoggingMiddleware, logger
 async def main() -> None:
     """Функция инициализации и запуска Телеграмм-бота."""
     redis = Redis(
-        # host='127.0.0.1',
-        host='redis',
+        host=config.REDIS_SERVER,
         port=6379,
         db=0,
     )

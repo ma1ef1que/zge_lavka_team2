@@ -93,12 +93,20 @@ def build_message_keyboard(
     if second_row_buttons:
         buttons.append(second_row_buttons)
     if user_role in ['admin', 'manager']:
-        buttons.append([
-            InlineKeyboardButton(
-                text=ADMIN_PANEL_TEXT,
-                web_app=WebAppInfo(url=config.DOMAIN_NAME),
-            ),
-        ])
+        if config.DOMAIN_NAME[:5] != 'https':
+            buttons.append([
+                InlineKeyboardButton(
+                    text=ADMIN_PANEL_TEXT,
+                    callback_data=config.BASE_URL,
+                ),
+            ])
+        else:
+            buttons.append([
+                InlineKeyboardButton(
+                    text=ADMIN_PANEL_TEXT,
+                    web_app=WebAppInfo(url=config.DOMAIN_NAME),
+                ),
+            ])
     else:
         buttons.append([
             InlineKeyboardButton(
