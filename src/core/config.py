@@ -27,19 +27,18 @@ class DatabaseSettings(BaseSettings):
 class Settings(BaseSettings):
     """Настройки подключения к боту и апи."""
 
-    API_HOST: str = '127.0.0.1'
-    API_PORT: int = 8000
-    UPLOADS: str = 'src/uploads/'  # путь к папке загрузок
+    # JWT
+    JWT_SECRET_KEY: str = 'secret_key'
+    JWT_ALGORITHM: str = 'HS256'
+    JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
+    # Админка
+    UPLOADS: str = 'src/uploads/'
     URL_UPLOADS: str = 'http://127.0.0.1:8000/uploads/'
     ADMIN_TEMPLATES_DIR: str = 'src/templates'
-    SECRET_KEY: str = 'secret-key'
+    SECRET_KEY: str = JWT_SECRET_KEY
     # БОТ
     BOT_NAME: str
     BOT_TOKEN: str
-    # JWT
-    JWT_SECRET_KEY: str = SECRET_KEY
-    JWT_ALGORITHM: str = 'HS256'
-    JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
     # Автозаполнение БД
     ADMIN_NAME: str = 'admin'
     ADMIN_PASSWORD: str = 'admin123'

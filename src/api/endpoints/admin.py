@@ -21,16 +21,18 @@ from sqlalchemy.orm import selectinload
 
 from src.admin.forms import MessageForm
 from src.admin.utils import render_admin_form
-from src.api.endpoints.constants import (
-    ADMIN_MESSAGE_LIST_URL,
-    MAX_IMAGES_EDIT_ERROR,
-    MAX_IMAGES_ERROR,
-    MAX_NUMBER,
-)
 from src.api.validators import validate_images, validate_unique_message_title
 from src.core.config import get_async_session
 from src.exceptions import MessageNotFoundHTTPException
 from src.models import Image, Message
+
+MAX_IMAGES_ERROR = 'Можно загрузить не более 10 изображений.'
+MAX_IMAGES_EDIT_ERROR = (
+    'Можно загрузить не более 10 изображений. '
+    'Сейчас уже прикреплено: {current_images_count}.'
+)
+MAX_NUMBER = 10
+ADMIN_MESSAGE_LIST_URL = '/admin/message/list'
 
 router = APIRouter(prefix='/admin', tags=['Admin'])
 

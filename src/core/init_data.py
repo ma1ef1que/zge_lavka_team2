@@ -15,8 +15,12 @@ FIRST_MESSAGE_CREATED = 'Создано первое системное сооб
 FIRST_MESSAGE_EXISTS = 'Сообщение с id=1 уже существует'
 USER_CREATED = 'Пользователь {username} создан с ролью {role}'
 USER_EXISTS = 'Пользователь {username} уже существует'
-FIRST_MESSAGE_TEXT = 'Это автоматически созданное системное сообщение'
-FIRST_MESSAGE_TITLE = 'Первое системное сообщение'
+FIRST_MESSAGE_TEXT = (
+    '👋 Привет! Я помогу с кадровыми вопросами,'
+    ' оформлением документов и организационными моментами.'
+    ' Чем могу помочь? Выберите вариант:'
+)
+FIRST_MESSAGE_TITLE = 'Я ваш HR-ассистент'
 
 
 async def init_first_message(session: AsyncSession) -> None:
@@ -32,7 +36,7 @@ async def init_first_message(session: AsyncSession) -> None:
         )
         session.add(first_message)
         await session.execute(
-            text('ALTER SEQUENCE message_id_seq RESTART WITH 20'),
+            text('ALTER SEQUENCE message_id_seq RESTART WITH 2'),
         )
         await session.commit()
         logger.info(FIRST_MESSAGE_CREATED)
@@ -126,5 +130,7 @@ async def seed_test_data(session: AsyncSession) -> None:
             )
             added_users += 1
     logger.info('Добавлено %d тестовых пользователей', added_users)
-
+    await session.execute(
+        text('ALTER SEQUENCE message_id_seq RESTART WITH 32'),
+    )
     await session.commit()

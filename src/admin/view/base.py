@@ -5,7 +5,8 @@ from sqladmin import ModelView
 from sqlalchemy import case, desc, select
 from sqlalchemy.sql import Select
 
-from src.admin.constants import PAGE_SIZE, PAGE_SIZE_OPTIONS
+PAGE_SIZE = 10
+PAGE_SIZE_OPTIONS = [10, 25, 50, 100]
 
 
 class BaseAdminView(ModelView):

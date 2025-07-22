@@ -1,4 +1,99 @@
 
+# Я.HR
+Административная платформа - бот и веб админ-панель для управления пользователями и сообщениями, снижающая нагрузку на HR отдел.
+
+
+## 📚 Оглавление
+
+- [📌 Цели проекта](#цели-проекта)
+- [🧑‍💼 Роли пользователей](#роли-пользователей)
+- [📦 Технологии](#технологии)
+  - [🧠 Backend](#backend)
+  - [🤖 Telegram-бот](#telegram-бот)
+  - [🔐 Безопасность и аутентификация](#безопасность-и-аутентификация)
+  - [🖥️ Админ-панель](#админ-панель)
+  - [💾 Хранение и кэш](#хранение-и-кэш)
+- [🧪 Разработка и инструменты](#разработка-и-инструменты)
+- [🚀 Запуск проекта](#запуск-проекта-для-разработки-со-стилизатором-ruff)
+  - [⚙️ Ruff и стилистика](#стилистика)
+  - [🐳 PostgreSQL и Redis в Docker](#инструкция-по-запуску-postgresql-и-redis-в-docker)
+  - [🧬 Миграции](#миграции)
+  - [🧪 Аудит и зависимости](#проверка-уязвимостей)
+- [🖥️ Запуск Docker Compose локально](#запуск-локально-docker-compose)
+- [🖥️ Деплой через Docker Compose](#деплой-docker-compos)
+- [⚙️ CI/CD GitHub Actions](#настройка-cicd-через-action-github)
+---
+
+## Цели проекта
+
+- 📥 Быстрый доступ к HR-информации через Telegram-бота
+- ⚙️ Управление контентом и пользователями через Web-интерфейс
+- 🌐 Поддержка WebApps в Telegram для запуска админки прямо в боте
+- 👥 Роли: **Пользователь**, **HR-менеджер**, **Администратор**
+
+---
+## Роли пользователей
+
+| Роль      | Возможности                                                   |
+|-----------|---------------------------------------------------------------|
+| `user`    | Получает информацию от бота                                   |
+| `manager` | Управляет сообщениями                                         |
+| `admin`   | Управляет пользователями, сообщениями, ролями, настройками    |
+---
+
+## Технологии
+![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+
+### Backend
+
+
+| Технология | Назначение |
+|------------|------------|
+| ![FastAPI](https://img.shields.io/badge/FastAPI-0.115.14-009688?logo=fastapi&logoColor=white) | Backend фреймворк |
+| ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0.41-1C1C1C?logo=sqlalchemy&logoColor=white) | ORM |
+| ![asyncpg](https://img.shields.io/badge/asyncpg-0.30.0-4169E1?logo=postgresql&logoColor=white) | PostgreSQL драйвер |
+| ![Alembic](https://img.shields.io/badge/Alembic-1.16.2-000000?logo=alembic&logoColor=white) | Миграции |
+| ![Pydantic](https://img.shields.io/badge/Pydantic_Settings-2.10.1-E92063?logo=pydantic&logoColor=white) | Конфигурации |
+
+### Telegram-бот
+
+| Технология | Назначение |
+|------------|------------|
+| ![Aiogram](https://img.shields.io/badge/Aiogram-3.20.0-2CA5E0?logo=telegram&logoColor=white) | Асинхронный Telegram-бот |
+| ![WebApps](https://img.shields.io/badge/Telegram_WebApps-26A5E4?logo=telegram&logoColor=white) | Встраиваемая админка |
+
+### Безопасность и аутентификация
+
+| Технология | Назначение |
+|------------|------------|
+| ![Passlib](https://img.shields.io/badge/Passlib+bcrypt-1.7.4-FF6B6B?logo=keycdn&logoColor=white) | Хеширование паролей |
+| ![JWT](https://img.shields.io/badge/PyJWT-2.10.1-000000?logo=jsonwebtokens&logoColor=white) | Аутентификация |
+
+### Админ-панель
+
+| Технология | Назначение |
+|------------|------------|
+| ![SQLAdmin](https://img.shields.io/badge/SQLAdmin-0.20.1-4479A1?logo=sqlite&logoColor=white) | UI для админки |
+
+### Хранение и кэш
+
+| Технология | Назначение |
+|------------|------------|
+| ![Redis](https://img.shields.io/badge/Redis-6.2-DC382D?logo=redis&logoColor=white) | Кэш и сессии |
+| ![Storages](https://img.shields.io/badge/FastAPI_Storages-0.3.0-009688?logo=fastapi&logoColor=white) | Хранение файлов |
+
+---
+
+## Разработка и инструменты
+
+- Uvicorn — ASGI сервер
+- Ruff — линтер и автоформаттер
+- Pre-commit — хуки
+- Pip-audit — проверка уязвимостей
+- Pip-chill — заморозка зависимостей
+
+---
+
 
 ## Запуск проекта для разработки со стилизатором Ruff
 
@@ -175,6 +270,8 @@ TEST                            # режим тестирования (`1` ил�
 JWT_ALGORITHM                   # алгоритм подписи
 JWT_ACCESS_TOKEN_EXPIRE_MINUTES # срок жизни токена
 JWT_SECRET_KEY                  # секретный ключ (сгенерируйте случайную строку)
+DOCKERHUB_USERNAME              # логин в DockerHub
+DOCKERHUB_PASSWORD              # токен для DockerHub
 ```
 
 ### CI/CD триггеры

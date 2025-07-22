@@ -15,8 +15,9 @@ URL_GET_USER = config.DOMAIN_NAME + '/users/by-telegram/{}'
 REQUEST_TIMEOUT = 5.0
 USER_CACHE_TTL = timedelta(minutes=1)
 
-ACCESS_DENIED = '❌ Вы не зарегистрированы в системе, обратитесь '
-'к своему HR менеджеру'
+ACCESS_DENIED = (
+    '❌ Вы не зарегистрированы в системе, обратитесь к своему HR менеджеру'
+)
 AUTH_ERROR = '🔧 На сервере проводятся технические работы, попробуйте позже.'
 
 AUTH_START = 'Начало аутентификации пользователя: user_id={}'

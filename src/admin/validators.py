@@ -3,13 +3,12 @@ from typing import Any
 from fastapi import HTTPException, Request, status
 from sqlalchemy import select
 
-from src.admin.constants import (
-    ONLY_ADMIN_CHANGE,
-    ONLY_ADMIN_DELETE,
-    USER_ALREADY_EXISTS,
-    USER_TELEGRAM_ID_EXISTS,
-)
 from src.models.user import User
+
+USER_ALREADY_EXISTS = 'Пользователь с таким именем уже существует.'
+USER_TELEGRAM_ID_EXISTS = 'Пользователь с таким telegram_id уже существует.'
+ONLY_ADMIN_CHANGE = 'Только админ может изменять и добавлять пользователей'
+ONLY_ADMIN_DELETE = 'Только админ может удалять пользователей'
 
 
 async def validate_unique_user(

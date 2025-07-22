@@ -47,7 +47,7 @@ class MessageRenderer:
 
         images = (
             '\n'.join(
-                f'<a href="{url}">{url}</a>'
+                f'<a href="{url}">{url.split("/")[-1]}</a>'
                 for url in image_urls
             )
             if image_urls

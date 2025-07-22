@@ -9,7 +9,9 @@ from wtforms import (
     validators,
 )
 
-from src.admin.constants import MAX_ID, NUMBER_TOO_LARGE, REQUIRED_FIELD
+REQUIRED_FIELD = 'Обязательное поле'
+NUMBER_TOO_LARGE = 'Число слишком большое.'
+MAX_ID = 9223372036854775807
 
 
 class UserForm(Form):
