@@ -97,7 +97,7 @@ def build_message_keyboard(
             buttons.append([
                 InlineKeyboardButton(
                     text=ADMIN_PANEL_TEXT,
-                    callback_data=config.BASE_URL,
+                    callback_data=config.DOMAIN_NAME,
                 ),
             ])
         else:

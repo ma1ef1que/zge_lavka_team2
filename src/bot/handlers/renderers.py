@@ -38,7 +38,7 @@ class MessageRenderer:
 
         image_urls = [
             UPLOAD_IMAGE_URL.format(
-                base=config.BASE_URL,
+                base=config.DOMAIN_NAME,
                 filename=img['filename'],
             )
             for img in msg['images']

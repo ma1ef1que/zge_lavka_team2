@@ -4,7 +4,7 @@ from aiogram import Bot
 from src.bot.api.token_manager import token_manager
 from src.bot.config import config
 
-MESSAGE_DETAIL_URL = config.BASE_URL + '/messages/{message_id}'
+MESSAGE_DETAIL_URL = config.DOMAIN_NAME + '/messages/{message_id}'
 
 
 async def get_message(

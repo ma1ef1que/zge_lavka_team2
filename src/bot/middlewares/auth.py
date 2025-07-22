@@ -10,7 +10,7 @@ from src.bot.api.user import get_user_by_telegram_id
 from src.bot.config import config
 from src.bot.middlewares.logging import logger
 
-URL_GET_USER = config.BASE_URL + '/users/by-telegram/{}'
+URL_GET_USER = config.DOMAIN_NAME + '/users/by-telegram/{}'
 
 REQUEST_TIMEOUT = 5.0
 USER_CACHE_TTL = timedelta(minutes=1)

@@ -12,7 +12,6 @@ class Settings(BaseSettings):
 
     BOT_TOKEN: str
     BOT_NAME: str
-    BASE_URL: str = 'http://127.0.0.1:8000'
     DOMAIN_NAME: str = 'http://127.0.0.1:8000'
     REDIS_SERVER: str = '127.0.0.1'
     JWT_SECRET_KEY: str

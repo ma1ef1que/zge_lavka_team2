@@ -1,0 +1,106 @@
+name: deploy
+
+on:
+  push:
+    branches:
+      - develop
+  pull_request:
+    branches:
+      - develop
+      - main
+    types: [closed]
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+
+      - name: Login to DockerHub
+        uses: docker/login-action@v2
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}
+
+      - name: Build and push backend image
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          file: infra/backend.Dockerfile
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/hr-backend:latest
+
+      - name: Build and push bot image
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          file: infra/bot.Dockerfile
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/hr-bot:latest
+
+      - name: Build and push gateway image
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          file: infra/gateway.Dockerfile
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/hr-gateway:latest
+      
+      - name: Deploy .env via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          port: 22
+          script: |
+            mkdir -p /opt/lavka && cd /opt/lavka 
+            cat > .env.production << 'EOF'
+            POSTGRES_USER=${{ secrets.POSTGRES_USER }}
+            POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }}
+            POSTGRES_DB=${{ secrets.POSTGRES_DB }}
+            POSTGRES_SERVER=${{ secrets.POSTGRES_SERVER }}
+            POSTGRES_PORT=${{ secrets.POSTGRES_PORT }}
+            REDIS_SERVER=${{ secrets.REDIS_SERVER }}
+            DOMAIN_NAME=${{ secrets.DOMAIN_NAME }}
+            BOT_NAME=${{ secrets.BOT_NAME }}
+            BOT_TOKEN=${{ secrets.BOT_TOKEN }}
+            UPLOADS=src/uploads/
+            ADMIN_NAME=${{ secrets.ADMIN_NAME }}
+            ADMIN_PASSWORD=${{ secrets.ADMIN_PASSWORD }}
+            ADMIN_TELEGRAM_ID=${{ secrets.ADMIN_TELEGRAM_ID }}
+            TEST=${{ secrets.TEST }}
+            JWT_ALGORITHM=${{ secrets.JWT_ALGORITHM }}
+            JWT_ACCESS_TOKEN_EXPIRE_MINUTES=${{ secrets.JWT_ACCESS_TOKEN_EXPIRE_MINUTES }}
+            JWT_SECRET_KEY=${{ secrets.JWT_SECRET_KEY }}
+
+      - name: Deploy docker-compose
+        uses: appleboy/scp-action@v0.1.4
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          source: "infra/docker-compose.production.yml"
+          target: "/opt/lavka/"
+          overwrite: true
+          strip_components: 1
+          port: 22
+          timeout: 30s
+
+      - name: Run Docker deployment
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          script: |
+            cd /opt/lavka
+            echo "Deploying containers..."
+            docker compose -f docker-compose.production.yml pull
+            docker compose -f docker-compose.production.yml down
+            docker compose -f docker-compose.production.yml up -d

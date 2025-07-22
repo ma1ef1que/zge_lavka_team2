@@ -5,7 +5,7 @@ import aiohttp
 from src.bot.api.token_manager import token_manager
 from src.bot.config import config
 
-URL_GET_USER = config.BASE_URL + '/users/by-telegram/{}'
+URL_GET_USER = config.DOMAIN_NAME + '/users/by-telegram/{}'
 
 
 async def get_user_by_telegram_id(

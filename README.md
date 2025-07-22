@@ -151,3 +151,41 @@ docker push you_docker_name/hr-gateway:latest
 ```
 
 Измените названия образов на собственные в `docker-compose.production.yml` и можно его отправить на ваш удалённый сервер любым удобным образом. В директории с `docker-compose.production.yml` необходимо создать `.env.production` по образцу `infra/.env.production`
+
+## Настройка CI/CD через Action GitHub
+
+Необходимо в репозитории проекта перейти
+
+` Settings -> Security -> Secrets and variable -> Actions -> Secrets`
+и создать Secrets
+```bash
+POSTGRES_USER                   # имя пользователя PostgreSQL
+POSTGRES_PASSWORD               # пароль пользователя
+POSTGRES_DB                     # название базы данных
+POSTGRES_SERVER                 # хост БД
+POSTGRES_PORT                   # порт PostgreSQL
+REDIS_SERVER                    # хост Redis
+DOMAIN_NAME                     # ваш домен (например `https://example.com`)
+BOT_NAME                        # имя бота
+BOT_TOKEN                       # токен от @BotFather
+ADMIN_NAME                      # логин админа
+ADMIN_PASSWORD                  # пароль админа
+ADMIN_TELEGRAM_ID               # ваш ID в Telegram
+TEST                            # режим тестирования (`1` или `0`)
+JWT_ALGORITHM                   # алгоритм подписи
+JWT_ACCESS_TOKEN_EXPIRE_MINUTES # срок жизни токена
+JWT_SECRET_KEY                  # секретный ключ (сгенерируйте случайную строку)
+```
+
+### CI/CD триггеры
+
+**Запуск деплоя**
+
+- При любом push в ветку `develop`
+- При закрытии (merge/close) Pull Request в ветки `develop` и `main`
+
+**Не запускается при**
+
+- Прямых push в `main` (деплой в main только через PR)
+- Push и PR в другие ветки, кроме `develop` и `main`
+- Открытии и редактировании PR (только закрытие)

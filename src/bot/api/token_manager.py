@@ -25,7 +25,7 @@ class BotTokenManager:
         """Запрашивает JWT-токен с сервера API через форму авторизации."""
         async with aiohttp.ClientSession() as session:
             async with session.post(
-                f'{config.BASE_URL}/login',
+                f'{config.DOMAIN_NAME}/login',
                 data=LOGIN_BOT,
             ) as response:
                 if response.status != 200:
